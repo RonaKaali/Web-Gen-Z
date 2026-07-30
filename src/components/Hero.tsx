@@ -106,15 +106,27 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* Hero Mascots */}
+      {/* Hero Mascots — menggunakan image biasa karena gambar besar dan dekoratif */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Maskot 3 - Desktop only (Left) */}
         <div className="hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 w-72 xl:w-96 2xl:w-[32rem]">
-          <img src="/MASKOT 3.png" alt="" className="w-full h-auto object-contain opacity-80" draggable={false} />
+          <img
+            src="/MASKOT 3.png"
+            alt=""
+            className="w-full h-auto object-contain opacity-40"
+            draggable={false}
+            loading="lazy"
+          />
         </div>
         {/* Maskot 2 - Mobile (bottom right) + Desktop (right side) */}
         <div className="absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 right-0 bottom-0 w-28 sm:w-32 lg:w-72 xl:w-96 2xl:w-[32rem]">
-          <img src="/MASKOT 2.png" alt="" className="w-full h-auto object-contain opacity-80" draggable={false} />
+          <img
+            src="/MASKOT 2.png"
+            alt=""
+            className="w-full h-auto object-contain opacity-40"
+            draggable={false}
+            loading="lazy"
+          />
         </div>
       </div>
 

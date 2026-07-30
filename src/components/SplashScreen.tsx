@@ -4,10 +4,21 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
-export default function SplashScreen() {
+interface SplashScreenProps {
+  /** Jika true, splash screen tidak akan muncul (untuk bot/crawler) */
+  forceHide?: boolean;
+}
+
+export default function SplashScreen({ forceHide }: SplashScreenProps) {
   const [show, setShow] = useState(true);
 
   useEffect(() => {
+    // Skip splash untuk bot / crawler
+    if (forceHide) {
+      setShow(false);
+      return;
+    }
+
     // Prevent scroll during splash
     document.body.style.overflow = "hidden";
 
@@ -20,7 +31,7 @@ export default function SplashScreen() {
       clearTimeout(timer);
       document.body.style.overflow = "";
     };
-  }, []);
+  }, [forceHide]);
 
   return (
     <AnimatePresence>

@@ -43,8 +43,8 @@ export default function Navbar() {
             <Image
               src="/logo.png"
               alt="WEBSITE GEN Z"
-              width={2160}
-              height={720}
+              width={400}
+              height={133}
               className="h-32 md:h-40 w-auto group-hover:scale-105 transition-transform duration-300"
               priority
             />

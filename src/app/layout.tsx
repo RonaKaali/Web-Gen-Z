@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 import SplashScreen from "@/components/SplashScreen";
 import SchemaMarkup from "@/components/SchemaMarkup";
@@ -77,6 +78,9 @@ export const metadata: Metadata = {
     shortcut: "/favicon.png",
   },
   category: "technology",
+  verification: {
+    google: "googled76be8c9c0a5433f",
+  },
 };
 
 export default function RootLayout({
@@ -84,6 +88,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Deteksi bot/crawler — skip splash screen agar Google bisa lihat konten langsung
+  const headersList = headers();
+  const userAgent = headersList.get("user-agent") || "";
+  const isBot =
+    /bot|crawler|spider|crawling|googlebot|bingbot|slurp|duckduckbot|baiduspider|yandexbot|facebot|facebookexternalhit|twitterbot|whatsapp/i.test(
+      userAgent
+    );
+
   return (
     <html lang="id" className="scroll-smooth">
       <head>
@@ -92,7 +104,8 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/favicon.png" />
       </head>
       <body className="antialiased">
-        <SplashScreen />
+        {/* Skip splash untuk bot supaya konten langsung terlihat */}
+        <SplashScreen forceHide={isBot} />
         <SchemaMarkup />
         <div className="relative">
           {children}

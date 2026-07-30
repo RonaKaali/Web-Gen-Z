@@ -48,8 +48,8 @@ export default function Footer() {
               <Image
                 src="/logo.png"
                 alt="WEBSITE GEN Z"
-                width={1920}
-                height={636}
+                width={400}
+                height={133}
                 className="h-32 w-auto"
               />
             </div>
