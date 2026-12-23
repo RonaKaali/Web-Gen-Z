@@ -1,23 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    // Optimasi gambar biar loading lebih cepet
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 768, 1024, 1280, 1536],
-    minimumCacheTTL: 31536000, // cache 1 tahun
-  },
-  // Compress HTML, CSS, JS
-  compress: true,
+  // Jadi situs statis, supaya bisa dipasang gratis di Vercel maupun Cloudflare.
+  // Pengalihan alamat ada di vercel.json (Vercel) dan public/_redirects (Cloudflare).
+  output: "export",
+  trailingSlash: false,
+  images: { unoptimized: true },
   poweredByHeader: false,
   reactStrictMode: true,
-  // Undang Mengundang: file statis di public/undangan
-  async redirects() {
-    return [
-      { source: "/undangan", destination: "/undangan/index.html", permanent: false },
-      // tautan pasangan, contoh: /u/laras-bima?untuk=Dina
-      { source: "/u/:slug", destination: "/undangan/undangan.html?u=:slug", permanent: false },
-    ];
-  },
 };
 
 export default nextConfig;

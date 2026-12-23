@@ -1,116 +1,30 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
+import { Bagel_Fat_One, Figtree } from "next/font/google";
+import { KONTAK } from "@/data";
 import "./globals.css";
-import SplashScreen from "@/components/SplashScreen";
-import SchemaMarkup from "@/components/SchemaMarkup";
+
+const judul = Bagel_Fat_One({ weight: "400", subsets: ["latin"], variable: "--font-judul", display: "swap" });
+const isi = Figtree({ subsets: ["latin"], variable: "--font-isi", display: "swap" });
+
+const JUDUL = "Webgenz, digitalkan usahamu";
+const TEKS = "Startup anak muda Indonesia yang serba bisa: undangan digital, website, aplikasi, sistem usaha, dan konten iklan.";
 
 export const metadata: Metadata = {
-  title: {
-    default: "WEBSITE GEN Z — Jasa Pembuatan Website & Aplikasi",
-    template: "%s | WEBSITE GEN Z",
-  },
-  description:
-    "Jasa pembuatan website, aplikasi, dan joki tugas programming untuk UMKM, cafe, dan usaha kecil. Mulai dari 500K! Biar kamu fokus bisnis, urusan website biar kami.",
-  keywords: [
-    "jasa pembuatan website",
-    "website murah",
-    "UMKM go digital",
-    "joki tugas programming",
-    "pembuatan aplikasi",
-    "website cafe",
-    "landing page murah",
-    "website gen z",
-    "jasa website banjarbaru",
-    "pembuatan website kalimantan",
-    "digital agency",
-    "website umkm",
-    "buat website murah",
-    "web developer indonesia",
-  ],
-  authors: [{ name: "WEBSITE GEN Z", url: "https://www.webgenz.my.id" }],
-  creator: "WEBSITE GEN Z",
-  publisher: "WEBSITE GEN Z",
-  metadataBase: new URL("https://www.webgenz.my.id"),
-  alternates: {
-    canonical: "https://www.webgenz.my.id",
-  },
-  openGraph: {
-    title: "WEBSITE GEN Z — Jasa Pembuatan Website & Aplikasi",
-    description:
-      "Biar kamu fokus bisnis, urusan website biar kami. Mulai dari 500K! Jasa pembuatan website, aplikasi, dan joki tugas programming.",
-    url: "https://www.webgenz.my.id",
-    siteName: "WEBSITE GEN Z",
-    images: [
-      {
-        url: "/logo.png",
-        width: 1920,
-        height: 636,
-        alt: "WEBSITE GEN Z",
-      },
-    ],
-    locale: "id_ID",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "WEBSITE GEN Z — Jasa Pembuatan Website & Aplikasi",
-    description:
-      "Biar kamu fokus bisnis, urusan website biar kami. Mulai dari 500K!",
-    images: ["/logo.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  icons: {
-    icon: [
-      { url: "/favicon.png", type: "image/png", sizes: "32x32" },
-      { url: "/favicon.png", type: "image/png", sizes: "192x192" },
-    ],
-    apple: "/favicon.png",
-    shortcut: "/favicon.png",
-  },
-  category: "technology",
-  verification: {
-    google: "googled76be8c9c0a5433f",
-  },
+  metadataBase: new URL(KONTAK.situs),
+  title: { default: JUDUL, template: "%s | Webgenz" },
+  description: TEKS,
+  keywords: ["undangan digital", "undangan pernikahan online", "jasa pembuatan website", "pembuatan aplikasi", "website umkm", "absensi digital", "antrian digital", "webgenz", "undang mengundang"],
+  alternates: { canonical: KONTAK.situs },
+  openGraph: { title: JUDUL, description: TEKS, url: KONTAK.situs, siteName: "Webgenz", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Webgenz" }], locale: "id_ID", type: "website" },
+  twitter: { card: "summary_large_image", title: JUDUL, description: TEKS, images: ["/og.jpg"] },
+  robots: { index: true, follow: true },
+  icons: { icon: "/favicon.png", apple: "/favicon.png", shortcut: "/favicon.png" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  // Deteksi bot/crawler — skip splash screen agar Google bisa lihat konten langsung
-  const headersList = headers();
-  const userAgent = headersList.get("user-agent") || "";
-  const isBot =
-    /bot|crawler|spider|crawling|googlebot|bingbot|slurp|duckduckbot|baiduspider|yandexbot|facebot|facebookexternalhit|twitterbot|whatsapp/i.test(
-      userAgent
-    );
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className="scroll-smooth">
-      <head>
-        <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
-        <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
-        <link rel="apple-touch-icon" href="/favicon.png" />
-      </head>
-      <body className="antialiased">
-        {/* Skip splash untuk bot supaya konten langsung terlihat */}
-        <SplashScreen forceHide={isBot} />
-        <SchemaMarkup />
-        <div className="relative">
-          {children}
-        </div>
-      </body>
+    <html lang="id" className={`${judul.variable} ${isi.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

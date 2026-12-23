@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Undangan pernikahan</title>
+<meta name="claude:search" content="Undangan pernikahan digital bergaya album foto. Tamu membuka sampul bernama, melihat foto prewedding, profil mempelai, jadwal, kisah, galeri, konfirmasi hadir, ucapan, dan kotak kado berisi amplop digital serta daftar kado. Tersedia enam desain.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="foto.css">
+</head>
+<body>
+<aside id="samping" aria-hidden="true"><b></b></aside>
+<div id="kolom">
+<section id="sampul"><p id="tanda"></p><div><p class="k" id="s1">Undangan pernikahan</p><h1 class="nama"></h1><p id="s2"></p></div><div id="untukmu"><p>Kepada Yth.</p><b id="tamu"></b><button id="buka" type="button">Buka undangan</button></div></section>
+<main id="isi" inert>
+<section id="salam"><p class="besar" id="salamT"></p><p id="salamI"></p><blockquote id="ayat"></blockquote></section>
+<section id="mempelai"></section>
+<section id="hitung"><h2>Menuju hari bahagia</h2><div id="jam"></div><a id="kalender" target="_blank" rel="noopener">Simpan ke kalender</a></section>
+<section id="acara"><h2>Waktu dan tempat</h2><div id="jadwal"></div></section>
+<section id="dress"><h2>Warna pakaian tamu</h2><div id="warna"></div></section>
+<section id="kisah"><h2>Kisah kami</h2><ol></ol></section>
+<section id="galeri"><h2>Galeri</h2><div id="foto"></div></section>
+<section id="kado"><h2>Kotak kado</h2><p>Doamu sudah lebih dari cukup. Kalau ingin menitipkan tanda kasih, ketuk kotaknya.</p>
+<button id="kotak" type="button" aria-expanded="false" aria-controls="isikado" aria-label="Buka kotak kado"><svg viewBox="0 0 200 190"><g class="badan"><rect x="30" y="86" width="140" height="92" rx="6" class="a"/><rect x="88" y="86" width="24" height="92" class="p"/></g><g class="tutup"><rect x="20" y="60" width="160" height="32" rx="6" class="a2"/><rect x="88" y="60" width="24" height="32" class="p"/><path class="p" d="M100 60C70 62 48 48 54 32c5-14 34-6 46 28 12-34 41-42 46-28 6 16-16 30-46 28z"/><path class="l" d="M98 56C82 54 66 46 68 38c4-8 20 0 30 18zM102 56c16-2 32-10 30-18-4-8-20 0-30 18z"/></g></svg></button>
+<div id="isikado" hidden><div id="rek"></div><div id="alamatkado"></div><div id="daftar"></div></div></section>
+<section id="rsvp"><h2>Konfirmasi hadir</h2><form id="f"><label>Nama<input id="nm" maxlength="60" autocomplete="off" required></label><fieldset><legend>Kamu bisa datang?</legend><label><input type="radio" name="h" value="Hadir" checked><span>Hadir</span></label><label><input type="radio" name="h" value="Belum pasti"><span>Belum pasti</span></label><label><input type="radio" name="h" value="Tidak bisa"><span>Tidak bisa</span></label></fieldset><label id="jl">Jumlah tamu<select id="jm"><option>1 orang</option><option>2 orang</option><option>3 orang</option><option>4 orang</option></select></label><label>Ucapan dan doa<textarea id="uc" rows="3" maxlength="300"></textarea></label><button>Kirim ucapan</button><p id="hasil" role="status"></p></form><div id="ucapan"></div></section>
+<section id="akhir"><p id="akhirT"></p><p class="nama kecil"></p><p id="kaki"></p></section>
+</main>
+<nav id="bar" hidden aria-label="Bagian undangan"><a href="#mempelai">Mempelai</a><a href="#acara">Acara</a><a href="#galeri">Galeri</a><a href="#kado">Kado</a><a href="#rsvp">Hadir</a><button id="musik" type="button" aria-pressed="false">Musik</button></nav>
+</div>
+<dialog id="besar"><button type="button" id="tutupfoto">Tutup</button><img alt=""><div><button type="button" id="kiri">Sebelumnya</button><button type="button" id="kanan">Berikutnya</button></div></dialog>
+<script src="foto.js"></script>
+</body>
+</html>

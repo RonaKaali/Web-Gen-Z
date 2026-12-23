@@ -66,7 +66,7 @@ function teks(){const d=E.d,n=E.nama;
  isiFoto(d.foto);isiKado(d.kado);
  const k=$('kaki');k.textContent=d.kaki??'Undangan ini dibuat oleh Undang Mengundang, bagian dari Webgenz.'}
 // foto: nama berkas di folder pasangan/, kado: [{bank, nomor, nama}]
-function isiFoto(f){f=Array.isArray(f)?f.filter(x=>/^[\w-]+(\/[\w-]+)?\.(jpg|jpeg|png|webp)$/.test(x)).slice(0,30):[];$('galeri').hidden=!f.length;$('foto').replaceChildren(...f.map((x,i)=>{const e=new Image();e.loading='lazy';e.alt='Foto '+(i+1);e.src='pasangan/'+x;return e}))}
+let gb=[];function isiFoto(f){if(gb.length){$('galeri').hidden=false;$('foto').replaceChildren(...gb.map((s,i)=>{const e=new Image();e.alt='Foto '+(i+1);e.src=s;return e}));return}f=Array.isArray(f)?f.filter(x=>/^[\w-]+(\/[\w-]+)?\.(jpg|jpeg|png|webp)$/.test(x)).slice(0,30):[];$('galeri').hidden=!f.length;$('foto').replaceChildren(...f.map((x,i)=>{const e=new Image();e.loading='lazy';e.alt='Foto '+(i+1);e.src='pasangan/'+x;return e}))}
 function isiKado(L){L=Array.isArray(L)?L.slice(0,4):[];$('kado').hidden=!L.length;$('rek').replaceChildren(...L.map(k=>{const e=document.createElement('div');e.className='rek';const s=document.createElement('span'),b=document.createElement('b'),t=document.createElement('button');b.textContent=String(k.bank||'')+' '+String(k.nomor||'');s.append(b,'a.n. '+String(k.nama||''));t.type='button';t.textContent='Salin nomor';t.onclick=async()=>{try{await navigator.clipboard.writeText(String(k.nomor||''));t.textContent='Tersalin'}catch{const r=document.createRange();r.selectNodeContents(b);const q=getSelection();q.removeAllRanges();q.addRange(r)}};e.append(s,t);return e}))}
 function babKini(){const B=bab();let n=0;B.forEach((b,i)=>{if(Math.abs(b-E.p)<Math.abs(B[n]-E.p))n=i});return n}
 function tulis(i){if(i===aktif)return;const awal=aktif===-2;aktif=i;const B=bab(),d=E.d,f=()=>{if(aktif!==i)return;const k=$('kata');k.replaceChildren();const h=(t,x)=>{const e=document.createElement(t);e.textContent=x;k.append(e)};
@@ -104,7 +104,7 @@ document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const j=b.datase
 $('suara').onclick=()=>{try{ac=ac||new AudioContext();ac.resume()}catch{return}nyala=nyala?0:1;$('suara').textContent=nyala?'Diamkan':'Musik';$('suara').setAttribute('aria-pressed',!!nyala)};
 let ur=0;function lagu(){if(nyala&&!document.hidden&&T){const L=T.lagu||[0,2,3,4,3,2,1,2,0,2,4,5,4,3,2,3],n=L[ur%L.length];if(n!=null)E.bunyi(n,.07);ur++}setTimeout(lagu,T?.tempo||330)}lagu();
 // pratinjau dari website: mengganti data tanpa memuat ulang
-addEventListener('message',e=>{if(e.source!==parent||!e.data||typeof e.data.um!=='object'||!T)return;const d=bersih(e.data.um);isiData({...T.bawaan,...d})});
+addEventListener('message',e=>{if(e.source!==parent||!e.data||typeof e.data.um!=='object'||!T)return;if(Array.isArray(e.data.foto)){gb.forEach(URL.revokeObjectURL);gb=e.data.foto.filter(x=>x instanceof Blob&&/^image\/(jpeg|png|webp)$/.test(x.type)).slice(0,12).map(x=>URL.createObjectURL(x))}const d=bersih(e.data.um);isiData({...T.bawaan,...d})});
 const TEKS=['a','b','ortuA','ortuB','tgl','akad','resepsi','tempat','alamat','untuk','wa','tanda','kaki'];
 function bersih(x){const o={};for(const k of TEKS)if(typeof x[k]==='string'&&(x[k]||k==='ortuA'||k==='ortuB'))o[k]=x[k].slice(0,160);for(const k of['foto','kado'])if(Array.isArray(x[k]))o[k]=x[k];if(Array.isArray(x.kisah)){const K=T.bawaan.kisah;o.kisah=K.map((v,i)=>Array.isArray(x.kisah[i])?[String(x.kisah[i][0]||v[0]).slice(0,60),String(x.kisah[i][1]||'').slice(0,200)]:v)}if(!/^\d{4}-\d\d-\d\d$/.test(o.tgl||''))delete o.tgl;return o}
 async function siap(){const g=document.createElement('style');g.textContent=T.css;document.head.append(g);E.huruf=getComputedStyle(document.documentElement).getPropertyValue('--judul');
@@ -116,7 +116,7 @@ async function siap(){const g=document.createElement('style');g.textContent=T.cs
  new ResizeObserver(ukur).observe($('panggung'));document.fonts?.ready.then(ukur);ukur();tulis(babKini());requestAnimationFrame(putar);if(parent!==window)parent.postMessage({umSiap:pilih},'*')}
 const f=document.createElement('link');f.rel='stylesheet';
 async function muat(){
- if(q.get('u')){try{const r=await fetch('pasangan/'+slug+'.json');if(!slug||!r.ok)throw 0;paket=await r.json()}catch{document.body.textContent='Undangan ini tidak ditemukan. Periksa lagi tautannya, atau tanyakan kepada pengantinnya.';document.body.style.cssText='padding:40px 24px;font:18px/1.5 system-ui;text-align:center';return}}
+ if(q.get('u')){try{const r=await fetch('pasangan/'+slug+'.json');if(!slug||!r.ok)throw 0;paket=await r.json();if(paket.aktif&&new Date(paket.aktif+'T23:59')<new Date())throw 'habis'}catch(e){document.body.textContent=e==='habis'?'Masa aktif undangan ini sudah habis. Terima kasih atas doanya.':'Undangan ini tidak ditemukan. Periksa lagi tautannya, atau tanyakan kepada pengantinnya.';document.body.style.cssText='padding:40px 24px;font:18px/1.5 system-ui;text-align:center';return}}
  pilih=[q.get('tema'),paket?.tema,'jukung'].find(t=>TEMA.includes(t));const s=document.createElement('script');s.src='tema/'+pilih+'.js';document.body.append(s)}
 muat();
 window.U.font=x=>{f.href='https://fonts.googleapis.com/css2?'+x+'&display=swap';document.head.append(f)};
