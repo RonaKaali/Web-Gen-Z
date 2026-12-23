@@ -1,20 +1,31 @@
 import Image from "next/image";
+import Keluarga from "@/components/Keluarga";
 import Kontak from "@/components/Kontak";
 import Logo from "@/components/Logo";
-import { KARYA, KONTAK, LAYANAN, PRODUK, linkWA } from "@/data";
+import { KARYA, KARYA_LAIN, KONTAK, LAYANAN, PRODUK, linkWA } from "@/data";
 
 const SKEMA = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Webgenz",
   url: KONTAK.situs,
-  logo: `${KONTAK.situs}/favicon.png`,
+  logo: `${KONTAK.situs}/logo.png`,
   email: KONTAK.email,
   telephone: `+${KONTAK.wa}`,
   areaServed: "ID",
   address: { "@type": "PostalAddress", addressCountry: "ID" },
   sameAs: [KONTAK.instagram, KONTAK.threads, KONTAK.tiktok],
 };
+
+const MASKOT = [
+  ["gen", "Gen", "Ide dan strategi"],
+  ["zia", "Zia", "Website dan aplikasi"],
+  ["nisa", "Nisa", "Desain"],
+  ["bima", "Bima", "Sistem dan kode"],
+  ["tari", "Tari", "Video dan konten"],
+  ["jaka", "Jaka", "Teman ngobrolmu"],
+  ["webo", "Webo", "Robot serba bantu"],
+];
 
 const LANGKAH = [
   ["Cerita dulu", "Lewat WhatsApp, pakai bahasa sehari-hari. Tidak perlu paham istilah teknis."],
@@ -51,26 +62,24 @@ export default function Home() {
 
       <main id="atas">
         <header className="overflow-hidden bg-muda">
-          <div className="wadah grid items-end gap-6 pt-10 md:min-h-[min(700px,86vh)] md:grid-cols-[1.05fr_1fr] md:pt-6">
-            <div className="self-center md:pb-16">
-              <h1 className="text-[clamp(43px,6.5vw,88px)]">Digitalkan usahamu, percayakan pada kami</h1>
-              <p className="mb-7 mt-5 max-w-[36ch] text-xl font-semibold">
-                Webgenz adalah startup anak muda Indonesia yang serba bisa: undangan digital, website, aplikasi, sistem usaha, sampai konten iklan.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <a href="#kontak" className="tombol bg-primary text-white">
-                  Ceritakan kebutuhanmu
-                </a>
-                <a href="#karya" className="tombol shadow-[inset_0_0_0_2px_currentColor]">
-                  Lihat karya kami
-                </a>
+          <div className="wadah flex flex-col pt-2 pb-8 sm:pb-0 sm:pt-8 md:pt-10">
+            <div className="grid gap-x-12 gap-y-5 md:grid-cols-[1.3fr_1fr] md:items-end">
+              <h1 className="text-[clamp(43px,6.2vw,84px)]">Digitalkan usahamu, percayakan pada kami</h1>
+              <div>
+                <p className="mb-5 max-w-[42ch] text-lg font-semibold md:text-xl">
+                  Webgenz adalah startup anak muda Indonesia yang serba bisa: undangan digital, website, aplikasi, sistem usaha, sampai konten iklan.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <a href="#kontak" className="tombol bg-primary text-white">
+                    Ceritakan kebutuhanmu
+                  </a>
+                  <a href="#karya" className="tombol shadow-[inset_0_0_0_2px_currentColor]">
+                    Lihat karya
+                  </a>
+                </div>
               </div>
             </div>
-            <div className="relative mx-auto h-[340px] w-full max-w-[600px] sm:h-[460px] md:h-[600px]">
-              <div className="absolute inset-x-0 bottom-0 top-[24%] rounded-t-[80px] bg-accent" />
-              <Image src="/maskot/2.webp" alt="Maskot Webgenz laki-laki menunjuk ke judul" width={652} height={1150} priority sizes="(max-width:768px) 45vw, 330px" className="absolute bottom-0 left-0 h-[94%] w-auto" />
-              <Image src="/maskot/3.webp" alt="Maskot Webgenz perempuan memegang tablet" width={940} height={1146} priority sizes="(max-width:768px) 60vw, 400px" className="absolute bottom-0 right-0 h-[80%] w-auto" />
-            </div>
+            <Keluarga className="order-first sm:order-none" />
           </div>
         </header>
 
@@ -126,9 +135,17 @@ export default function Home() {
             <div className="self-start">
               <h2 className="text-[clamp(36px,4.8vw,62px)]">Usahamu jalan lebih rapi</h2>
               <p className="mt-4 max-w-[40ch] text-lg">Produk siap pakai untuk cafe, toko, dan kantor kecil. Pakai satu dulu, tambah saat perlu.</p>
-              <Image src="/maskot/2.webp" alt="Maskot Webgenz menunjukkan aplikasi di tablet" width={652} height={1150} sizes="280px" className="mt-8 hidden h-[400px] w-auto md:block" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/maskot/jaka.svg" alt="Jaka, maskot Webgenz, melambai sambil memegang HP" width={480} height={670} loading="lazy" className="mt-8 hidden h-[430px] w-auto md:block" />
             </div>
             <ul className="grid gap-4 sm:grid-cols-2">
+              <li className="flex flex-col rounded-[28px] bg-[#e2694a] p-7 sm:col-span-2 sm:min-h-[250px]">
+                <h3 className="text-[clamp(38px,4.4vw,56px)]">Balik Lagi</h3>
+                <p className="mt-2 max-w-[44ch] text-lg font-bold">Pelanggan pindai kode sekali dan dapat hadiah, lalu diingatkan untuk datang lagi. Untuk restoran, toko, dan barbershop.</p>
+                <a href="/balik-lagi/index.html" className="tombol mt-6 self-start bg-primary text-white">
+                  Coba dengan nama usahamu
+                </a>
+              </li>
               {PRODUK.map((p, i) => (
                 <li key={p.nama} className={`flex min-h-[230px] flex-col rounded-[28px] p-7 ${["bg-accent", "bg-muda", "bg-[#cfe3e0]", "bg-primary text-white"][i]}`}>
                   <h3 className="text-[30px]">{p.nama}</h3>
@@ -144,17 +161,39 @@ export default function Home() {
 
         <section id="karya" className="bg-muda py-16 md:py-24">
           <div className="wadah">
-            <h2 className="text-[clamp(36px,4.8vw,62px)]">Karya yang bisa kamu buka</h2>
-            <ul className="mt-9 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-              {KARYA.map((k) => (
-                <li key={k.nama}>
-                  <a href={k.href} target="_blank" rel="noopener noreferrer" className="group block">
-                    <span className="block overflow-hidden rounded-[20px] bg-primary">
-                      <Image src={`/karya/${k.gambar}.webp`} alt={`Tampilan ${k.nama}`} width={900} height={450} sizes="(max-width:640px) 92vw, (max-width:1024px) 46vw, 400px" className="aspect-[2/1] w-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
+            <h2 className="max-w-[17ch] text-[clamp(36px,4.8vw,62px)]">Lebih dari dua puluh proyek sudah kami kerjakan</h2>
+            <p className="mt-4 max-w-[52ch] text-lg">Pesanan klien, produk Webgenz sendiri, dan proyek pribadi tim kami. Semua gambar diambil dari tampilan aslinya.</p>
+            <ul className="mt-9 grid grid-cols-2 gap-x-4 gap-y-8 md:gap-x-5 lg:grid-cols-3">
+              {KARYA.map((k) => {
+                const isi = (
+                  <>
+                    <span className="block overflow-hidden rounded-[16px] bg-primary md:rounded-[20px]">
+                      <Image src={`/karya/${k.gambar}.webp`} alt={`Tampilan ${k.nama}`} width={900} height={450} sizes="(max-width:1024px) 46vw, 400px" className="aspect-[3/2] w-full object-cover object-top md:aspect-[2/1]" />
                     </span>
-                    <h3 className="mt-3 text-[23px]">{k.nama}</h3>
-                    <p className="mt-1">{k.isi}</p>
-                  </a>
+                    <h3 className="mt-3 text-[19px] md:text-[23px]">{k.nama}</h3>
+                    <p className="mt-1 text-[15px] leading-snug md:text-[17px]">{k.isi}</p>
+                    {k.href && <span className="mt-1 block text-[15px] font-extrabold underline underline-offset-4">Buka situsnya</span>}
+                  </>
+                );
+                return (
+                  <li key={k.nama}>
+                    {k.href ? (
+                      <a href={k.href} target="_blank" rel="noopener noreferrer" className="block">
+                        {isi}
+                      </a>
+                    ) : (
+                      isi
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <h3 className="mt-14 text-[29px]">Juga pernah kami buat</h3>
+            <ul className="mt-4 border-t-2 border-primary/20 md:columns-2 md:gap-x-10 md:border-0">
+              {KARYA_LAIN.map(([n, i]) => (
+                <li key={n} className="break-inside-avoid border-b-2 border-primary/20 py-3">
+                  <strong className="font-extrabold">{n}</strong>
+                  <span className="block text-[16px]">{i}</span>
                 </li>
               ))}
             </ul>
@@ -173,8 +212,17 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/maskot/tim.svg" alt="Tujuh maskot Webgenz: Jaka, Tari, Bima, Gen, Zia, Nisa, dan robot Webo" width={2060} height={660} loading="lazy" className="-mx-4 mt-14 h-auto w-[calc(100%+32px)] max-w-none sm:mx-auto sm:w-full sm:max-w-[1160px]" />
+            <h2 className="mt-20 text-[clamp(36px,4.8vw,62px)]">Kenalan dengan tim maskot</h2>
+            <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 pb-16 text-center sm:grid-cols-4 md:pb-24 lg:grid-cols-7">
+              {MASKOT.map(([id, nama, tugas]) => (
+                <li key={id} className="last:col-span-2 sm:last:col-span-1">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/maskot/${id}.svg`} alt="" width={480} height={670} loading="lazy" className="mx-auto h-[210px] w-auto" />
+                  <h3 className="mt-3 text-[25px]">{nama}</h3>
+                  <p className="text-[16px] leading-snug">{tugas}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -212,7 +260,7 @@ export default function Home() {
 
       <footer className="bg-primary-dark py-8 text-white">
         <div className="wadah flex flex-wrap items-center gap-x-7 gap-y-1">
-          <Logo className="mr-auto" warna="#f59e0b" />
+          <Logo className="mr-auto" huruf="#fff" panah="#f59e0b" />
           {[
             [KONTAK.instagram, "Instagram"],
             [KONTAK.threads, "Threads"],

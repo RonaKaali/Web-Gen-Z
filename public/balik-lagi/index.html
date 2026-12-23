@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Balik Lagi, dari Webgenz</title>
+<meta name="description" content="Pelanggan pindai kode sekali, dapat hadiah, lalu diingatkan untuk datang lagi. Coba demonya untuk restoran, toko, dan barbershop.">
+<meta name="claude:search" content="Demo sistem pelanggan setia untuk restoran, toko, dan barbershop. Pelanggan memindai QR, mendaftar, mendapat hadiah, menerima pesan pengingat, dan mengumpulkan cap. Pemilik melihat siapa yang kembali. Antrean digital barbershop. Loyalty, retention, QR, WhatsApp simulasi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--tua:#0e3d43;--oren:#f59e0b;--muda:#ffd98a;--koral:#c8452b;--krem:#fff6e2;--hijau:#1c6b52}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--muda);color:var(--tua);font:500 16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.j{font-family:"Bagel Fat One",Georgia,sans-serif;font-weight:400;line-height:1.04;margin:0;text-wrap:balance}
+p{margin:0}button,select,input{font:inherit;color:inherit}button{border:0;cursor:pointer;min-height:44px;background:none}
+a{color:inherit}:focus-visible{outline:3px solid var(--koral);outline-offset:2px}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;gap:20px;min-height:66px}header svg{width:132px;height:auto;display:block}header a:first-child{margin-right:auto}header a{min-height:44px;display:flex;align-items:center;font-weight:800}
+.judul{display:grid;grid-template-columns:1.25fr 1fr;gap:12px 48px;align-items:end;padding:14px 0 26px}
+.judul h1{font-size:clamp(40px,6vw,76px)}.judul p{font-size:19px;font-weight:700;max-width:40ch}
+.atur{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:20px}
+.pilih{display:flex;background:#fff;border-radius:30px;padding:5px}.pilih button{border-radius:26px;padding:0 18px;font-weight:800}.pilih [aria-pressed=true]{background:var(--tua);color:#fff}
+.atur label{display:flex;align-items:center;gap:10px;font-weight:800;flex:1 1 280px;max-width:430px}.atur input{flex:1;background:#fff;border:0;border-radius:30px;min-height:54px;padding:0 20px;font-weight:700}
+/* panggung */
+.panggung{background:var(--tua);border-radius:40px;padding:26px;display:grid;grid-template-columns:350px 1fr;gap:26px;align-items:start}
+.tab{display:none}
+.hp{background:#07191c;border-radius:46px;padding:11px;position:relative}
+.layar{background:var(--krem);border-radius:36px;height:640px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.isi{flex:1;overflow-y:auto;padding:24px 20px 20px;display:flex;flex-direction:column;scrollbar-width:thin}
+.isi h2{font-size:31px}.isi>p{margin-top:8px}
+.nav{display:flex;border-top:2px solid #0e3d4322;padding:4px 12px 8px}.nav button{flex:1;font-weight:800;border-radius:16px;position:relative}.nav [aria-pressed=true]{background:var(--muda)}
+.titik{display:inline-block;min-width:21px;height:21px;border-radius:11px;background:var(--koral);color:#fff;font-size:13px;line-height:21px;margin-left:6px;padding:0 5px}
+.getar{animation:getar .5s}@keyframes getar{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-1deg)}45%{transform:translateX(6px) rotate(1deg)}70%{transform:translateX(-4px)}}
+.t{background:var(--tua);color:#fff;border-radius:30px;padding:0 24px;min-height:54px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}.t.o{background:var(--oren);color:var(--tua)}.t:disabled{background:#0e3d4355;cursor:default}
+/* tenda meja */
+.meja{margin:auto 0;text-align:center}.tenda{background:var(--oren);border-radius:26px;padding:22px 22px 26px;position:relative}.tenda::after{content:"";position:absolute;left:-14px;right:-14px;bottom:-16px;height:18px;border-radius:9px;background:#8a4b1c}
+.tenda h2{font-size:29px}.tenda svg{width:176px;height:176px;background:#fff;border-radius:18px;padding:12px;margin:14px auto 10px;display:block}
+.meja .t{margin-top:44px;width:100%}
+form{display:grid;gap:12px;margin-top:16px}form label{display:grid;gap:5px;font-weight:800}form input:not([type=checkbox]){background:#fff;border:2px solid #0e3d4326;border-radius:14px;min-height:48px;padding:0 14px;font-weight:600;width:100%}
+form .cek{display:grid;grid-template-columns:24px 1fr;gap:10px;font-weight:600;font-size:15px;align-items:start}.cek input{width:24px;height:24px;margin:0;accent-color:var(--tua)}
+.kartu{background:var(--tua);color:#fff;border-radius:26px;padding:20px}.kartu .j{font-size:26px;color:var(--muda)}
+.cap{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:16px 0 8px;padding:0;list-style:none}.cap li{aspect-ratio:1;border-radius:50%;border:2px dashed #ffffff70;display:grid;place-items:center}.cap li.on{background:var(--oren);border:0;color:var(--tua)}.cap li.on::before{content:"";width:42%;height:22%;border:solid var(--tua);border-width:0 0 4px 4px;transform:rotate(-45deg) translate(1px,-2px)}
+.hadiah{background:#fff;border-radius:24px;padding:18px;margin-top:12px;display:grid;grid-template-columns:1fr 92px;gap:12px;align-items:center}.hadiah svg{width:92px;height:92px}.hadiah .j{font-size:24px}.hadiah p{font-size:15px;margin-top:5px}.hadiah.kosong{grid-template-columns:1fr;background:#0e3d4314}
+.chat{gap:9px;background:#efe4ca}.hari{align-self:center;background:#fff9;border-radius:14px;padding:3px 12px;font-size:13px;font-weight:700;margin-top:8px}.bal{background:#fff;border-radius:4px 18px 18px 18px;padding:10px 14px;max-width:92%;align-self:flex-start}.bal.aku{align-self:flex-end;background:#cfe9d3;border-radius:18px 4px 18px 18px}
+.bin{display:flex;gap:2px;margin-top:6px}.bin button{padding:0;width:44px;font-size:29px;line-height:1;color:#b9ab8a}.bin button.on,.bin:hover button{color:var(--oren)}.bin button:hover~button{color:#b9ab8a}
+.nomor{font:400 104px/1 "Bagel Fat One",Georgia,sans-serif;text-align:center;margin:12px 0 2px}.antre{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}.antre li{background:#fff;border-radius:15px;padding:10px 15px;display:flex;justify-content:space-between;font-weight:700}.antre .kini{background:var(--oren)}.antre .kamu{background:var(--tua);color:#fff}
+/* waktu */
+.waktu{color:#fff}.waktu h2{font-size:32px}.kepala p{margin-top:8px;max-width:52ch;min-height:1.45em}.kartu p{margin-top:5px}
+.maju{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.maju button{background:#ffffff1c;color:#fff;border-radius:28px;padding:0 19px;min-height:52px;font-weight:800}.maju button:hover{background:#ffffff30}.maju .u{background:var(--oren);color:var(--tua)}.maju .u:hover{background:#ffb02e}.maju button:disabled{opacity:.42;cursor:default}
+.buku{background:#fff;color:var(--tua);border-radius:28px;padding:22px 24px;margin-top:22px}.buku>h3{font-size:26px}
+.angka{display:flex;gap:10px 34px;flex-wrap:wrap;margin:14px 0 8px}.angka div{display:flex;align-items:baseline;gap:9px}.angka b{font:400 42px/1 "Bagel Fat One",Georgia,sans-serif}.angka span{font-weight:700;max-width:11ch;line-height:1.15;font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:8px}th{text-align:left;font-size:14px;padding:6px 8px 6px 0;font-weight:700;color:#3e6166}td{border-top:2px solid #0e3d431a;padding:9px 8px 9px 0;font-weight:600}td:first-child{font-weight:800}tr.kita td{background:var(--krem)}tr.kita td:first-child{box-shadow:-24px 0 0 var(--krem)}tr.kita td:last-child{box-shadow:24px 0 0 var(--krem)}
+.l{font-weight:800}.l.m{color:var(--koral)}.l.h{color:var(--hijau)}
+.kabar{background:var(--muda);border-radius:18px;padding:12px 16px;margin-top:14px;font-weight:700}
+details{margin-top:14px;border-top:2px solid #0e3d431a;padding-top:4px}summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}summary::after{content:"+";font:400 25px/1 "Bagel Fat One",sans-serif;margin-left:auto}details[open] summary::after{content:"\2212"}summary::-webkit-details-marker{display:none}
+.saklar{display:grid;grid-template-columns:1fr 54px;gap:14px;align-items:center;padding:8px 0;font-weight:600}.saklar b{display:block;font-weight:800}.saklar input{appearance:none;width:54px;height:32px;border-radius:16px;background:#0e3d4340;margin:0;position:relative;cursor:pointer}.saklar input::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.saklar input:checked{background:var(--hijau)}.saklar input:checked::after{left:26px}
+.set{display:grid;gap:5px;font-weight:800;margin:6px 0 10px}.set input{background:var(--krem);border:2px solid #0e3d4326;border-radius:14px;min-height:48px;padding:0 14px;font-weight:600}
+.catat{padding:16px 6px 0;font-weight:700;font-size:15px}
+/* bawah */
+.bawah{background:#fff;margin-top:64px;padding:72px 0}.bawah .w{display:grid;grid-template-columns:1fr 1.25fr;gap:28px 64px}.bawah h2{font-size:clamp(34px,4.4vw,56px)}.bawah dl{margin:0}.bawah dt{font:400 25px/1.1 "Bagel Fat One",Georgia,sans-serif}.bawah dd{margin:5px 0 24px;max-width:56ch}
+.ajak{background:var(--tua);color:#fff;padding:64px 0}.ajak .w{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}.ajak h2{font-size:clamp(34px,4.6vw,58px);max-width:15ch}
+@media (max-width:900px){.judul{grid-template-columns:1fr;padding-top:4px}.judul p{font-size:18px}
+ .panggung{grid-template-columns:1fr;padding:14px;border-radius:32px;gap:14px;margin:0 -8px}.waktu{display:contents}.kepala{order:0;padding:8px 8px 0}.tab{display:flex;order:1;background:#ffffff1c;border-radius:28px;padding:4px}.tab button{flex:1;color:#fff;font-weight:800;border-radius:24px;padding:0 8px}.tab [aria-pressed=true]{background:#fff;color:var(--tua)}
+ .hp{order:2;width:100%;max-width:390px;margin:0 auto}.layar{height:590px}.buku{order:2;margin:0;padding:20px 18px}.panggung[data-lihat=hp] .buku,.panggung[data-lihat=pemilik] .hp{display:none}
+ .bawah .w{grid-template-columns:1fr}.maju button{flex:1 1 calc(50% - 9px);padding:0 10px;font-size:15px;line-height:1.15}.maju .u{flex-basis:100%;font-size:17px}tr.kita td:first-child{box-shadow:-18px 0 0 var(--krem)}tr.kita td:last-child{box-shadow:18px 0 0 var(--krem)}
+ .pilih{width:100%}.pilih button{flex:1;padding:0 6px}.atur label{flex-wrap:wrap;gap:5px;max-width:none}.atur input{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a href="https://www.webgenz.my.id" aria-label="Webgenz"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1273 305"><g transform="translate(-42.0 -43.5) scale(0.3506)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="138"><polyline points="196,352 352,742 512,430 672,742 840,300" stroke="#0e3d43"/><polyline points="916,463 852,268 675,371" stroke="#c96a00"/></g><g fill="#0e3d43" transform="translate(297.3 237.29999999999998) scale(0.30000 -0.30000)"><path transform="translate(0 0)" d="M23 260Q23 339 54.5 399.0Q86 459 144.5 493.0Q203 527 284 527Q347 527 397.5 504.0Q448 481 477.0 442.5Q506 404 506 358Q506 310 478.0 290.0Q450 270 395 270H185Q185 244 205.5 227.0Q226 210 275 210Q300 210 321.5 215.0Q343 220 365.5 224.5Q388 229 416 229Q456 229 482.0 200.5Q508 172 508 122Q508 63 447.5 30.0Q387 -3 289 -3Q220 -3 159.5 24.0Q99 51 61.0 109.5Q23 168 23 260ZM347 303Q362 303 357 317Q353 331 333.0 346.0Q313 361 275 361Q231 361 209.5 342.0Q188 323 188 303Z"/><path transform="translate(526 0)" d="M374 0Q324 0 293.5 21.0Q263 42 249.0 76.5Q235 111 233 151H214V95Q214 54 189.0 27.0Q164 0 120 0Q74 0 50.5 27.0Q27 54 27 95V671Q27 714 50.0 742.5Q73 771 120 771Q167 771 190.5 742.5Q214 714 214 673V370L218 369Q228 411 243.5 446.0Q259 481 290.0 502.0Q321 523 376 523Q461 523 506.0 453.5Q551 384 551 268Q551 135 505.5 67.5Q460 0 374 0ZM212 276Q212 271 212.5 266.5Q213 262 214 257Q219 236 238.5 225.5Q258 215 300 215Q350 215 368.5 230.0Q387 245 387 276Q387 308 369.0 323.0Q351 338 301 338Q258 338 238.5 327.5Q219 317 214 295Q213 291 212.5 286.5Q212 282 212 276Z"/><path transform="translate(1095 0)" d="M260 -206Q199 -206 156.5 -193.0Q114 -180 75 -153Q41 -129 27.0 -86.0Q13 -43 41 1Q59 28 81.5 38.0Q104 48 125.5 46.5Q147 45 163 37Q198 20 217.5 12.5Q237 5 262 5Q299 5 324.5 31.0Q350 57 350 104V185H332Q325 132 291.5 101.5Q258 71 200 71Q156 71 114.0 93.0Q72 115 45.0 163.0Q18 211 18 290Q18 406 69.0 463.0Q120 520 201 520Q257 520 297.0 482.5Q337 445 337 378L340 379V435Q340 470 362.5 496.5Q385 523 433 523Q484 523 506.5 496.5Q529 470 529 435L530 120Q531 16 504.5 -57.0Q478 -130 418.5 -168.0Q359 -206 260 -206ZM186 307Q186 253 258 253Q305 253 324.0 266.0Q343 279 343 307Q343 336 323.5 347.0Q304 358 257 358Q223 358 204.5 347.0Q186 336 186 307Z"/><path transform="translate(1649 0)" d="M23 260Q23 339 54.5 399.0Q86 459 144.5 493.0Q203 527 284 527Q347 527 397.5 504.0Q448 481 477.0 442.5Q506 404 506 358Q506 310 478.0 290.0Q450 270 395 270H185Q185 244 205.5 227.0Q226 210 275 210Q300 210 321.5 215.0Q343 220 365.5 224.5Q388 229 416 229Q456 229 482.0 200.5Q508 172 508 122Q508 63 447.5 30.0Q387 -3 289 -3Q220 -3 159.5 24.0Q99 51 61.0 109.5Q23 168 23 260ZM347 303Q362 303 357 317Q353 331 333.0 346.0Q313 361 275 361Q231 361 209.5 342.0Q188 323 188 303Z"/><path transform="translate(2175 0)" d="M124 0Q80 0 53.5 26.5Q27 53 27 92V423Q27 465 52.0 494.0Q77 523 124 523Q170 523 194.0 494.0Q218 465 218 421V371H236Q236 428 256.5 461.0Q277 494 309.0 508.5Q341 523 373 523Q450 523 486.0 467.5Q522 412 522 310V92Q522 53 496.0 26.5Q470 0 426 0Q381 0 354.5 26.5Q328 53 328 92V269Q328 305 314.5 325.0Q301 345 275 345Q245 345 231.5 323.0Q218 301 218 267V92Q218 53 193.0 26.5Q168 0 124 0Z"/><path transform="translate(2722 0)" d="M155 0Q92 0 53.0 31.0Q14 62 14 116Q14 171 42.0 198.0Q70 225 103 237L334 323V327H131Q86 327 56.5 351.5Q27 376 27 425Q27 475 56.5 499.0Q86 523 131 523H376Q424 523 457.5 500.0Q491 477 491 418Q491 373 463.5 342.0Q436 311 384 291L194 219V215H398Q447 215 479.0 188.0Q511 161 511 107Q511 52 479.0 26.0Q447 0 398 0Z"/></g></svg></a><a href="#tanya">Tanya harga</a></header>
+<div class="judul"><h1>Bikin pelanggan balik lagi</h1><p>Mereka pindai kode sekali dan dapat hadiah. Setelah itu sistem yang mengingatkan mereka untuk datang lagi.</p></div>
+<div class="atur"><div class="pilih" id="jenis" role="group" aria-label="Jenis usaha"></div><label for="usaha">Coba dengan nama usahamu<input id="usaha" maxlength="26" autocomplete="organization"></label></div>
+<main class="panggung" id="panggung" data-lihat="hp">
+ <div class="hp" id="hp"><div class="layar"><div class="isi" id="isi" tabindex="-1"></div><div class="nav" id="nav"></div></div></div>
+ <div class="waktu">
+  <div class="kepala"><h2 id="hariKe"></h2><p id="arahan" role="status"></p><div class="maju" id="maju"></div></div>
+  <div class="tab" id="tab" role="group" aria-label="Pilih layar"></div>
+  <section class="buku" aria-label="Layar pemilik" id="buku"></section>
+ </div>
+</main>
+<p class="catat">Ini demo dengan data contoh. Tidak ada pesan yang benar-benar terkirim, dan isianmu tidak disimpan.</p>
+</div>
+<section class="bawah"><div class="w"><h2>Kalau dipasang di usahamu</h2><dl>
+<dt>Pelanggan tidak memasang aplikasi</dt><dd>Kode di meja, kasir, atau struk membuka halaman biasa di HP mereka.</dd>
+<dt>Pesan hanya untuk yang setuju</dt><dd>Mereka mencentang sendiri saat mendaftar dan bisa berhenti kapan saja. Data dipakai untuk usahamu, tidak dijual.</dd>
+<dt>Lewat WhatsApp resmi</dt><dd>Supaya nomormu aman, pesan otomatis dikirim lewat layanan bisnis WhatsApp. Biaya per pesannya mengikuti tarif WhatsApp, dan kami hitungkan dulu sebelum kamu setuju.</dd>
+<dt>Hadiahnya kamu yang tentukan</dt><dd>Es teh, potongan harga, atau cuci rambut. Kamu bisa menggantinya sendiri, seperti di demo.</dd>
+</dl></div></section>
+<section class="ajak" id="tanya"><div class="w"><h2>Mau dipasang di tempatmu?</h2><a class="t o" id="wa" target="_blank" rel="noopener noreferrer">Tanya lewat WhatsApp</a></div></section>
+<script src="qrcode.js"></script>
+<script>
+const $=s=>document.querySelector(s),el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p))a==='on'?e.addEventListener('click',v):a in e&&a!=='role'?e[a]=v:e.setAttribute(a,v);e.append(...k.filter(x=>x!=null&&x!==false));return e};
+const JENIS={restoran:{t:'Restoran',n:'Warung Senja',h:'Es teh gratis',d:'meja',v:'makan'},toko:{t:'Toko',n:'Toko Laras',h:'Potongan Rp10 ribu',d:'kasir',v:'belanja'},barber:{t:'Barbershop',n:'Pangkas Jaya',h:'Cuci rambut gratis',d:'kursi tunggu',v:'potong rambut'}};
+const ORANG=[['Dimas',5,-3],['Rina',1,-41],['Pak Hadi',8,-1],['Ayu',2,-12],['Fajar',1,-36],['Bu Yanti',4,-6]];
+const HARI0=new Date;HARI0.setHours(12,0,0,0);
+let S;const awal=j=>({j,usaha:null,hadiah:null,hari:0,aku:null,form:false,tab:j==='barber'?'antre':'kartu',pesan:[],baru:0,cap:0,datang:[],kupon:null,dipakai:0,kabar:'',set:{kesan:1,ingat:1,kangen:1,ultah:1},lihat:'hp',nomor:null,kini:23,dibaca:0});
+const q=new URLSearchParams(location.search);S=awal(JENIS[q.get('jenis')]?q.get('jenis'):'restoran');if(q.get('usaha'))S.usaha=q.get('usaha').slice(0,26);
+const nama=()=>(S.usaha||'').trim()||JENIS[S.j].n,hadiah=()=>(S.hadiah||'').trim()||JENIS[S.j].h;
+const tgl=h=>{const d=new Date(HARI0);d.setDate(d.getDate()+h);return d.toLocaleDateString('id-ID',{day:'numeric',month:'long'})};
+function qr(t){const k=qrcode(0,'M');k.addData(t);k.make();const n=k.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(k.isDark(r,c))d+='M'+c+' '+r+'h1v1h-1z';const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 '+n+' '+n);s.setAttribute('role','img');s.setAttribute('aria-label','Kode QR');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','#0e3d43');s.append(p);return s}
+const kode=()=>'BL'+Math.random().toString(36).slice(2,7).toUpperCase();
+/* ---------- aturan pesan ---------- */
+function kirim(x,o={}){S.pesan.push({h:S.hari,x,...o});S.baru++;S.getar=1}
+function cekPesan(){const a=S.aku;if(!a)return;const akhir=S.datang.at(-1),lewat=S.hari-akhir,p=a.nama.split(' ')[0];
+ if(S.set.kesan&&lewat===1)kirim('Halo '+p+', terima kasih sudah '+JENIS[S.j].v+' di '+nama()+'. Bagaimana kemarin?',{bintang:0});
+ if(S.set.ingat&&lewat===7&&S.kupon)kirim(p+', hadiahmu masih menunggu: '+hadiah().toLowerCase()+'. Tinggal tunjukkan kartumu saat datang.');
+ if(S.set.kangen&&lewat===30){if(!S.kupon)S.kupon=kode();kirim('Sudah sebulan, '+p+'. Kami siapkan '+hadiah().toLowerCase()+' kalau kamu mampir minggu ini.')}
+ if(S.set.ultah&&a.lahir){const d=new Date(HARI0);d.setDate(d.getDate()+S.hari);if(d.getMonth()===a.lahir[0]&&d.getDate()===a.lahir[1]){if(!S.kupon)S.kupon=kode();kirim('Selamat ulang tahun, '+p+'! '+hadiah()+' dari kami, berlaku 7 hari.')}}}
+function maju(n){const b=S.pesan.length;S.kabar='';for(let i=0;i<n;i++){S.hari++;cekPesan()}const m=S.pesan.length-b;S.arah=m?(m>1?m+' pesan':'Satu pesan')+' masuk ke HP '+S.aku.nama.split(' ')[0]+'. Lalu tekan '+S.aku.nama.split(' ')[0]+' datang lagi.':'Belum ada pesan baru. Pesan keluar 1, 7, dan 30 hari setelah kunjungan terakhir.';if(m){S.tab='pesan';S.lihat='hp'}tampil()}
+function datangLagi(){const p=S.aku.nama.split(' ')[0];S.datang.push(S.hari);let t=p+' datang lagi. ';if(S.kupon){S.kupon=null;S.dipakai++;t+=hadiah()+' sudah dipakai. '}S.cap++;if(S.cap>=6){S.cap=0;S.kupon=kode();t+='Capnya penuh, hadiah baru terbit.'}else t+='Cap ke-'+S.cap+' masuk.';S.kabar=t;S.arah='Kasir memindai kartunya. Lihat catatan pemilik berubah.';S.tab='kartu';S.lihat='pemilik';tampil()}
+/* ---------- layar HP ---------- */
+function layarKartu(){if(!S.aku&&!S.form)return[el('div',{className:'meja'},el('div',{className:'tenda'},el('h2',{},hadiah()+' untuk kunjungan berikutnya'),qr('https://www.webgenz.my.id/balik-lagi/index.html'),el('strong',{},nama())),el('button',{type:'button',className:'t',on:()=>{S.form=true;S.arah='Pelanggan mengisi ini sekali saja.';tampil()}},'Pindai kodenya'))];
+ if(!S.aku){const N=el('input',{required:true,maxLength:24,autocomplete:'off',value:'Sari',name:'nama'}),W=el('input',{required:true,inputMode:'tel',maxLength:16,autocomplete:'off',value:'0812 0000 0000',name:'wa'}),d=new Date(HARI0);d.setDate(d.getDate()+14);d.setFullYear(2000);const L=el('input',{type:'date',name:'lahir',value:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}),C=el('input',{type:'checkbox',required:true,checked:true});
+  const f=el('form',{},el('label',{},'Nama',N),el('label',{},'Nomor WhatsApp',W),el('label',{},'Tanggal lahir, boleh kosong',L),el('label',{className:'cek'},C,el('span',{},'Aku mau dikabari '+nama()+' lewat WhatsApp. Bisa berhenti kapan saja.')),el('button',{className:'t'},'Ambil hadiahku'));
+  f.addEventListener('submit',e=>{e.preventDefault();const t=L.value?L.value.split('-').map(Number):null;S.aku={nama:N.value.trim()||'Sari',lahir:t?[t[1]-1,t[2]]:null};S.kupon=kode();S.cap=1;S.datang=[S.hari];S.form=false;S.kabar=S.aku.nama+' baru saja mendaftar.';S.arah='Hadiahnya untuk kunjungan berikutnya. Sekarang majukan waktunya.';tampil()});
+  return[el('h2',{},'Selamat datang di '+nama()),el('p',{},'Isi sebentar, hadiahnya langsung jadi.'),f]}
+ return[el('div',{className:'kartu'},el('div',{className:'j'},nama()),el('p',{},S.aku.nama),el('ul',{className:'cap','aria-label':S.cap+' dari 6 cap'},...Array.from({length:6},(_,i)=>el('li',{className:i<S.cap?'on':''}))),el('p',{},S.cap+' dari 6 cap')),S.kupon?el('div',{className:'hadiah'},el('div',{},el('div',{className:'j'},hadiah()),el('p',{},'Tunjukkan ke kasir. Kode '+S.kupon)),qr(S.kupon)):el('div',{className:'hadiah kosong'},el('div',{},el('div',{className:'j'},'Hadiah sudah dipakai'),el('p',{},'Kumpulkan 6 cap untuk hadiah berikutnya.')))]}
+function layarPesan(){if(!S.pesan.length)return[el('h2',{},'Belum ada pesan'),el('p',{},S.aku?'Majukan waktu untuk melihat pesan pertamanya.':'Pesan baru datang setelah pelanggan mendaftar.')];const o=[];let h=-1;for(const m of S.pesan){if(m.h!==h){o.push(el('div',{className:'hari'},'Hari ke-'+m.h+', '+tgl(m.h)));h=m.h}const b=el('div',{className:'bal'},m.x);if('bintang'in m)b.append(el('div',{className:'bin',role:'group','aria-label':'Beri nilai'},...[1,2,3,4,5].map(i=>el('button',{type:'button',className:i<=m.bintang?'on':'','aria-label':i+' bintang',on:()=>{m.bintang=i;S.kabar=S.aku.nama+' memberi '+i+' dari 5 bintang.'+(i<4?' Sapa dia sebelum datang lagi.':'');tampil()}},'\u2605'))));o.push(b);if(m.bintang)o.push(el('div',{className:'bal aku'},m.bintang<4?'Terima kasih, masukanmu langsung dibaca pemilik.':'Terima kasih! Sampai ketemu lagi.'))}return o}
+function layarAntre(){if(!S.nomor)return[el('div',{className:'meja'},el('h2',{},'Antre dari rumah'),el('p',{style:'margin-top:8px'},'Sekarang nomor '+S.kini+' sedang di kursi.'),el('button',{type:'button',className:'t',on:()=>{S.nomor=26;S.arah='Nomornya masuk ke HP. Tekan Panggil berikutnya sebagai pencukur.';tampil()}},'Ambil nomor'))];
+ const s=S.nomor-S.kini;return[el('h2',{style:'text-align:center'},s>1?s+' orang lagi':s===1?'Sebentar lagi giliranmu':s===0?'Silakan duduk':'Selesai, terima kasih'),el('div',{className:'nomor'},String(S.nomor)),el('p',{style:'text-align:center'},s>1?'Santai dulu di rumah.':s===1?'Berangkat sekarang, ya.':s===0?'Kursimu sudah siap.':'Jangan lupa pindai kode di '+JENIS.barber.d+'.'),el('ol',{className:'antre'},...[0,1,2,3].map(i=>{const n=S.kini+i;return el('li',{className:n===S.nomor?'kamu':i?'':'kini'},el('span',{},'Nomor '+n),el('span',{},n===S.nomor&&i?'Kamu':i?'Menunggu':'Di kursi'))})),s<0&&el('button',{type:'button',className:'t',style:'margin-top:14px',on:()=>{S.tab='kartu';tampil()}},'Ambil hadiah pelanggan')]}
+/* ---------- layar pemilik ---------- */
+function layarPemilik(){const baris=ORANG.map(([n,k,h])=>({n,k,l:S.hari-h}));if(S.aku)baris.unshift({n:S.aku.nama,k:S.datang.length,l:S.hari-S.datang.at(-1),kita:1});const balik=baris.filter(b=>b.k>1).length;
+ const label=b=>b.l>=30?['Lama tidak datang','m']:b.k>=4?['Rutin','h']:b.k>1?['Balik lagi','h']:['Baru sekali',''];
+ const sak=(k,t,d)=>{const i=el('input',{type:'checkbox',checked:!!S.set[k]});i.addEventListener('change',()=>{S.set[k]=i.checked?1:0});return el('label',{className:'saklar'},el('span',{},el('b',{},t),d),i)};
+ const g=el('input',{value:S.hadiah??JENIS[S.j].h,maxLength:28});g.addEventListener('input',()=>{S.hadiah=g.value;hpSaja()});const buka=$('#atur')?.open;
+ return[el('h3',{},'Catatan pemilik '+nama()),el('div',{className:'angka'},...[[baris.length,'pelanggan terdaftar'],[balik,'datang lebih dari sekali'],[2+S.dipakai,'hadiah sudah dipakai']].map(([a,b])=>el('div',{},el('b',{},String(a)),el('span',{},b)))),S.kabar&&el('div',{className:'kabar',role:'status'},S.kabar),
+ S.j==='barber'&&el('div',{className:'kabar',style:'display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between'},'Nomor '+S.kini+' di kursi',el('button',{type:'button',className:'t',on:()=>{S.kini++;S.tab='antre';if(S.nomor){const s=S.nomor-S.kini;S.arah=s===1?'HP pelanggan bergetar: sebentar lagi gilirannya.':s===0?'Pelanggan langsung duduk, tanpa berdiri menunggu.':'';S.getar=s===1||s===0}tampil()}},'Panggil berikutnya')),
+ el('table',{},el('thead',{},el('tr',{},...['Nama','Datang','Terakhir','Status'].map(t=>el('th',{},t)))),el('tbody',{},...baris.slice(0,6).map(b=>{const[t,c]=label(b);return el('tr',{className:b.kita?'kita':''},el('td',{},b.n),el('td',{},b.k+' kali'),el('td',{},b.l?b.l+' hari lalu':'hari ini'),el('td',{},el('span',{className:'l '+c},t)))}))),
+ el('details',{id:'atur',open:!!buka},el('summary',{},'Atur hadiah dan pesan otomatis'),el('label',{className:'set'},'Hadiah',g),sak('kesan','Tanya kesan','1 hari setelah datang'),sak('ingat','Ingatkan hadiah','7 hari setelah datang'),sak('kangen','Ajak kembali','30 hari tidak datang'),sak('ultah','Ucapan ulang tahun','Di tanggal lahirnya'))]}
+/* ---------- gambar ---------- */
+const tukar=(s,...k)=>$(s).replaceChildren(...k.filter(Boolean));
+function hpSaja(){const c=S.tab==='pesan';$('#isi').className='isi'+(c&&S.pesan.length?' chat':'');if(c)S.baru=0;tukar('#isi',...(S.tab==='antre'?layarAntre():c?layarPesan():layarKartu()));$('#isi').scrollTop=c?1e5:0;
+ const T=S.j==='barber'?[['antre','Antre'],['kartu','Hadiah'],['pesan','Pesan']]:[['kartu','Kartu'],['pesan','Pesan']];tukar('#nav',...T.map(([k,t])=>el('button',{type:'button','aria-pressed':S.tab===k,on:()=>{S.tab=k;tampil()}},t,k==='pesan'&&S.baru?el('span',{className:'titik'},String(S.baru)):null)))}
+function tampil(){hpSaja();tukar('#buku',...layarPemilik());$('#hariKe').textContent=S.hari?'Hari ke-'+S.hari+', '+tgl(S.hari):'Hari ini, '+tgl(0);
+ $('#arahan').textContent=S.arah||(S.j==='barber'?'Ambil nomor antrean di HP, atau buka Hadiah untuk mendaftar.':'Mulai dari HP pelanggan: pindai kode di '+JENIS[S.j].d+'.');
+ const ul=el('button',{type:'button',on:()=>{const u=S.usaha,h=S.hadiah;S=awal(S.j);S.usaha=u;S.hadiah=h;tampil()}},'Ulangi');$('#maju').hidden=!(S.aku||S.nomor);tukar('#maju',...(S.aku?[el('button',{type:'button',className:'u',on:datangLagi},S.aku.nama.split(' ')[0]+' datang lagi'),...[[1,'Maju 1 hari'],[7,'Maju 7 hari'],[30,'Maju 30 hari']].map(([n,t])=>el('button',{type:'button',on:()=>maju(n)},t))]:[]),ul);
+ $('#panggung').dataset.lihat=S.lihat;tukar('#tab',...[['hp','HP pelanggan'],['pemilik','Layar pemilik']].map(([k,t])=>el('button',{type:'button','aria-pressed':S.lihat===k,on:()=>{S.lihat=k;tampil()}},t)));
+ tukar('#jenis',...Object.entries(JENIS).map(([k,v])=>el('button',{type:'button','aria-pressed':S.j===k,on:()=>{const u=S.usaha;S=awal(k);S.usaha=u;tampil();$('#usaha').placeholder=JENIS[k].n}},v.t)));
+ $('#wa').href='https://wa.me/6289682821760?text='+encodeURIComponent('Halo Webgenz, aku mau tanya sistem Balik Lagi untuk '+(S.usaha?.trim()||JENIS[S.j].t.toLowerCase())+'.');
+ if(S.getar){S.getar=0;const h=$('#hp');h.classList.remove('getar');void h.offsetWidth;h.classList.add('getar')}}
+$('#usaha').value=S.usaha||'';$('#usaha').placeholder=JENIS[S.j].n;$('#usaha').addEventListener('input',e=>{S.usaha=e.target.value;hpSaja();tukar('#buku',...layarPemilik());$('#wa').href='https://wa.me/6289682821760?text='+encodeURIComponent('Halo Webgenz, aku mau tanya sistem Balik Lagi untuk '+(S.usaha.trim()||JENIS[S.j].t.toLowerCase())+'.')});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);const mulai=d=>{if(d&&d.j)S=d;tampil()};if(hot?.ready)hot.ready(mulai);else mulai(hot?.data);
+</script>
+</body>
+</html>

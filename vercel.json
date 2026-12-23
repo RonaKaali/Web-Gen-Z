@@ -15,6 +15,11 @@
       "source": "/dapur",
       "destination": "https://claude.ai/artifact/NCtMTETvRnhco32YFiGzjy",
       "permanent": false
+    },
+    {
+      "source": "/balik-lagi",
+      "destination": "/balik-lagi/index.html",
+      "permanent": false
     }
   ]
 }
