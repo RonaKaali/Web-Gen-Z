@@ -9,6 +9,7 @@ const navLinks = [
   { name: "Beranda", href: "#hero" },
   { name: "Tentang", href: "#about" },
   { name: "Layanan", href: "#services" },
+  { name: "Undangan", href: "/undangan" },
   { name: "Portfolio", href: "#portfolio" },
   { name: "Hubungi Kami", href: "#contact" },
 ];

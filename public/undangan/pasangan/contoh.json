@@ -1,0 +1,40 @@
+{
+ "tema": "kereta",
+ "tanda": "Contoh undangan. Nama dan acara fiktif.",
+ "a": "Contoh",
+ "b": "Pasangan",
+ "ortuA": "Putri Bapak A dan Ibu B",
+ "ortuB": "Putra Bapak C dan Ibu D",
+ "tgl": "2027-06-12",
+ "akad": "09.00 WITA",
+ "resepsi": "11.00 sampai 14.00",
+ "tempat": "Gedung Contoh",
+ "alamat": "Banjarmasin",
+ "wa": "",
+ "kisah": [
+  [
+   "Pertama bertemu",
+   "Tulis satu atau dua kalimat."
+  ],
+  [
+   "Mulai dekat",
+   "Tulis satu atau dua kalimat."
+  ],
+  [
+   "Masa sulit",
+   "Tulis satu atau dua kalimat."
+  ],
+  [
+   "Lamaran",
+   "Tulis satu atau dua kalimat."
+  ]
+ ],
+ "foto": [],
+ "kado": [
+  {
+   "bank": "Bank Contoh",
+   "nomor": "0000 0000 00",
+   "nama": "Nama Contoh"
+  }
+ ]
+}

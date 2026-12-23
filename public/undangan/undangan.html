@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Undangan pernikahan</title>
+<meta name="claude:search" content="Undangan pernikahan digital yang dimainkan tamu. Satu halaman dengan beberapa tema bergambar; tamu mengetuk, menahan, atau menggeser untuk membuka kisah pasangan, lalu melihat tanggal, tempat, dan menjawab hadir.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="mesin.css">
+</head>
+<body>
+<main id="panggung">
+  <canvas id="gambar" role="img"></canvas>
+  <p id="tanda"></p>
+  <div id="cerita"><div id="kata"></div>
+    <form id="naik"><input id="nama" maxlength="22" autocomplete="off" aria-label="Namamu" placeholder="Tulis namamu"><button id="buka">Buka</button></form>
+  </div>
+  <div id="bawah"><button id="suara" type="button" aria-pressed="false">Musik</button><button id="aksi" type="button"></button></div>
+  <button id="lewat" type="button">Langsung ke undangan</button>
+</main>
+<section id="isi">
+  <div class="lebar">
+    <p id="sapa"></p>
+    <h2 id="berdua"></h2>
+    <div id="keluarga"><p id="kelA"></p><p id="kelB"></p></div>
+    <div id="kapan"><div><b id="hari"></b><span id="lagi"></span></div><div><b id="jam"></b><span id="jam2"></span></div></div>
+    <div id="tempat"><b id="gedung"></b><span id="alamat"></span><p class="tautan"><a id="peta" target="_blank" rel="noopener">Buka peta</a><a id="kalender" target="_blank" rel="noopener">Simpan ke kalender</a></p></div>
+    <div id="galeri" hidden><h3>Kami berdua</h3><div id="foto"></div></div>
+    <div id="kado" hidden><h3>Amplop digital</h3><p>Kehadiran dan doamu sudah cukup. Kalau ingin menitipkan hadiah, bisa lewat sini.</p><div id="rek"></div></div>
+    <div id="jawab"><h3>Kamu bisa datang?</h3><div><button type="button" data-j="ya" aria-pressed="false">Aku datang</button><button type="button" data-j="tidak" aria-pressed="false">Belum bisa</button></div><p id="balasan" aria-live="polite"></p></div>
+    <button id="ulang" type="button">Ulangi dari awal</button>
+    <footer id="kaki"></footer>
+  </div>
+</section>
+<script src="mesin.js"></script>
+</body>
+</html>

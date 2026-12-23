@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Undang Mengundang, undangan nikah yang dimainkan</title>
+<meta name="claude:search" content="Website undangan pernikahan online dengan dua belas tema yang bisa dimainkan tamu. Pengunjung mencoba contoh, mengisi nama, tanggal, dan kisah lalu melihat undangannya langsung, meminta tema khusus, dan memesan lewat WhatsApp. Bagian dari Webgenz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* Warna dari Webgenz: biru tua #0e3d43 dan oren #f59e0b */
+:root{color-scheme:light;--biru:#0e3d43;--oren:#f59e0b;--muda:#ffd98a;--merah:#e2452f;--putih:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--putih);color:var(--biru);font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bagel Fat One",Georgia,sans-serif;font-weight:400;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}h3{font-size:25px}p{margin:0}a{color:inherit}
+.isi{max-width:1200px;margin:auto;padding:0 20px}.dua{display:flex;flex-wrap:wrap;gap:12px}
+button,.t{font:800 16px/1.1 Figtree,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:0;border-radius:25px;background:var(--biru);color:#fff;text-decoration:none;cursor:pointer;text-align:center}
+.k{background:transparent!important;color:inherit!important;box-shadow:inset 0 0 0 2px currentColor}
+input,select,textarea{font:600 17px/1.4 Figtree,sans-serif;width:100%;min-height:50px;border:2px solid var(--biru);border-radius:14px;padding:11px 14px;background:#fff;color:var(--biru)}textarea{resize:vertical}label{display:grid;gap:6px;font-weight:800;font-size:15px}
+:focus-visible{outline:3px solid var(--merah);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--oren)}nav .isi{display:flex;align-items:center;gap:24px;min-height:64px}
+nav b{font:400 23px/1 "Bagel Fat One",Georgia,sans-serif;margin-right:auto}nav a:not(.t){font-weight:800;text-decoration:none;min-height:44px;display:flex;align-items:center}nav .t{min-height:44px;padding:0 18px;white-space:nowrap}
+@media(max-width:760px){nav a:not(.t){display:none}nav b{font-size:20px;line-height:1}nav .isi{gap:12px}}
+#awal{background:var(--oren);overflow:hidden}#awal .isi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;align-items:center;min-height:min(680px,86vh);padding-block:34px 56px}
+#awal h1{font-size:clamp(42px,6.3vw,84px)}#awal p{font-size:20px;font-weight:600;max-width:34ch;margin:20px 0 26px}
+#kipas{position:relative;height:clamp(330px,46vw,560px)}
+#kipas button{position:absolute;left:50%;top:50%;width:clamp(148px,19vw,232px);aspect-ratio:9/16;padding:0;border-radius:26px;border:7px solid var(--biru);background:var(--biru);overflow:hidden;translate:calc(-50% + var(--x)) calc(-50% + var(--y));rotate:var(--a);transition:rotate .25s,translate .25s}
+#kipas button:hover{rotate:0deg;translate:calc(-50% + var(--x)) calc(-52% + var(--y))}#kipas img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:820px){#awal .isi{grid-template-columns:minmax(0,1fr);gap:18px;min-height:0;padding-bottom:38px}#kipas{height:300px}#kipas button{width:138px;border-width:5px;border-radius:20px}}
+</style>
+<nav><div class="isi"><b>Undang Mengundang</b><a href="#tema">Tema</a><a href="#harga">Harga</a><a href="#minta">Request</a><a class="t" href="#buat">Buat undangan</a></div></nav>
+<header id="awal"><div class="isi"><div><h1>Undangan nikah yang dimainkan tamu</h1><p>Pilih satu dari dua belas dunia, isi nama dan kisah kalian, lalu lihat hasilnya saat itu juga.</p><div class="dua"><a class="t" href="#buat">Buat undanganku</a><a class="t k" href="#tema">Coba contohnya</a></div></div><div id="kipas"></div></div></header>
+
+<style>
+#tema{padding:72px 0 64px}#tema .isi>p{max-width:58ch;margin:14px 0 24px}
+#saring{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 20px}#saring button{flex:none;min-height:44px;background:#e8efef;color:var(--biru)}#saring button[aria-pressed=true]{background:var(--biru);color:#fff}
+#kartu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+#kartu article{display:flex;flex-direction:column}#kartu .lihat{padding:0;border-radius:22px;overflow:hidden;aspect-ratio:9/14;background:var(--biru);display:block;width:100%}#kartu img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transition:scale .3s}#kartu .lihat:hover img{scale:1.04}
+#kartu h3{margin:14px 0 4px;font-size:23px}#kartu p{font-size:15.5px;line-height:1.42;margin-bottom:12px}#kartu .dua{margin-top:auto;gap:8px}#kartu .dua button{min-height:44px;padding:0 16px;font-size:15px}
+@media(max-width:980px){#kartu{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){#kartu{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}#kartu h3{font-size:20px}#kartu .dua button{flex:1;padding:0 8px}}
+</style>
+<section id="tema"><div class="isi"><h2>Dua belas dunia, dua belas cara main</h2><p>Semuanya bisa dicoba sampai selesai. Nama pasangan dan acaranya fiktif, dibuat untuk contoh.</p><div id="saring" role="group" aria-label="Saring tema"></div><div id="kartu"></div></div></section>
+
+<style>
+#buat{background:var(--biru);color:#fff;padding:72px 0}#buat .isi>p{max-width:56ch;margin:12px 0 26px}
+#bengkel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:44px;align-items:start}
+#pita{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 14px;margin-bottom:12px}#pita button{flex:none;width:76px;height:116px;padding:0;border-radius:14px;overflow:hidden;background:none;border:4px solid transparent}#pita button[aria-pressed=true]{border-color:var(--oren)}#pita img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+#isian{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}#isian .l{grid-column:1/-1}#isian input,#isian textarea,#isian select{border-color:transparent}
+#isian details{grid-column:1/-1;border-top:2px solid #2c6068;padding-top:4px}summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center;gap:10px}summary::after{content:"+";font-size:24px;margin-left:auto}details[open]>summary::after{content:"\2212"}
+.bab{display:grid;gap:8px;margin:0 0 16px}
+#hp{position:sticky;top:84px}#hp>div{border-radius:44px;border:10px solid #06262a;background:#06262a;overflow:hidden;aspect-ratio:390/780;max-width:360px;margin:auto}#hp iframe{width:100%;height:100%;border:0;display:block}#hp button{display:flex;margin:14px auto 0}
+#buat .p{background:var(--oren);color:var(--biru)}#status{min-height:26px;font-weight:600}
+@media(max-width:860px){#bengkel{grid-template-columns:minmax(0,1fr)}#hp{position:static;order:-1}#hp>div{max-width:300px}}
+@media(max-width:480px){#isian{gap:13px 10px}}
+</style>
+<section id="buat"><div class="isi"><h2>Buat undanganmu sekarang</h2><p>Ketik saja. Pratinjaunya berubah mengikuti isianmu, dan belum perlu bayar apa pun.</p>
+<div id="bengkel"><form id="isian">
+ <div class="l"><div id="pita" role="group" aria-label="Pilih tema"></div><label>Tema<select id="pilih"></select></label></div>
+ <label>Mempelai wanita<input id="a" maxlength="24" autocomplete="off" placeholder="Laras"></label><label>Mempelai pria<input id="b" maxlength="24" autocomplete="off" placeholder="Bima"></label>
+ <label>Tanggal<input id="tgl" type="date"></label><label>Tempat acara<input id="tempat" maxlength="60" autocomplete="off" placeholder="Gedung Melati"></label>
+ <label>Jam akad<input id="akad" maxlength="30" autocomplete="off" placeholder="09.00 WITA"></label><label>Jam resepsi<input id="resepsi" maxlength="30" autocomplete="off" placeholder="11.00 sampai 14.00"></label>
+ <label class="l">Alamat<input id="alamat" maxlength="100" autocomplete="off" placeholder="Jalan dan kota"></label>
+ <label class="l">Coba dengan nama tamu<input id="untuk" maxlength="22" autocomplete="off" placeholder="Dina"></label>
+ <details id="dkisah"><summary>Tulis kisah kalian</summary><div id="kisah"></div></details>
+ <details id="dortu"><summary>Nama orang tua</summary><div class="bab"><label>Orang tua mempelai wanita<input id="ortuA" maxlength="80" autocomplete="off" placeholder="Putri Bapak ... dan Ibu ..."></label><label>Orang tua mempelai pria<input id="ortuB" maxlength="80" autocomplete="off" placeholder="Putra Bapak ... dan Ibu ..."></label></div></details>
+ <div class="l dua"><a class="t p" id="pesan" target="_blank" rel="noopener">Pesan lewat WhatsApp</a><button type="button" class="k" id="salin">Salin isian</button></div>
+ <p id="status" class="l" role="status"></p>
+</form><div id="hp"><div><iframe id="lihat" title="Pratinjau undanganmu"></iframe></div><button type="button" class="p" id="penuh">Mainkan layar penuh</button></div></div></div></section>
+
+<style>
+#minta{background:var(--merah);color:#fff;padding:68px 0}#minta .isi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+#minta p{margin:16px 0 0;max-width:46ch;font-size:18px}#minta form{display:grid;gap:14px}#minta textarea{border-color:transparent;min-height:130px}#ide{display:flex;flex-wrap:wrap;gap:8px}#ide button{min-height:44px;background:#fff;color:var(--merah);padding:0 16px;font-size:15px}
+@media(max-width:820px){#minta .isi{grid-template-columns:minmax(0,1fr);gap:24px}}
+#harga{padding:72px 0;background:var(--muda)}#harga .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+#harga article{background:#fff;border-radius:30px;padding:30px;display:flex;flex-direction:column}#harga article+article{background:var(--biru);color:#fff}#harga strong{font:400 clamp(38px,5vw,58px)/1 "Bagel Fat One",Georgia,sans-serif;margin:12px 0 14px}#harga ul{margin:0 0 24px;padding-left:20px}#harga li{margin:7px 0}#harga .t{margin-top:auto;align-self:flex-start}#harga article+article .t{background:var(--oren);color:var(--biru)}
+#harga .c{margin-top:18px;max-width:70ch}@media(max-width:760px){#harga .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="minta"><div class="isi"><div><h2>Belum ada dunia yang cocok? Minta saja</h2><p>Ceritakan tempat, benda, atau kebiasaan kalian. Kami gambar tokoh, latar, dan cara mainnya dari nol, lalu kalian mainkan adegan pertamanya sebelum melunasi.</p></div>
+<form id="fminta"><label>Kalian maunya seperti apa?<textarea id="idemu" placeholder="Contoh: kami bertemu di pantai, dia mengajari aku berselancar"></textarea></label><div id="ide"></div><a class="t" id="kirimminta" target="_blank" rel="noopener">Kirim request lewat WhatsApp</a></form></div></section>
+<section id="harga"><div class="isi"><h2>Lihat jadinya dulu, baru bayar</h2><div class="g">
+<article><h3>Tema siap</h3><strong>Rp149 ribu</strong><ul><li>Bebas pilih satu dari dua belas tema</li><li>Tautan dengan nama tiap tamu, tanpa batas jumlah</li><li>Jawaban hadir masuk ke WhatsApp kalian</li><li>Galeri foto, amplop digital, peta, dan kalender</li><li>Jadi 2 hari setelah data lengkap, aktif 1 tahun</li></ul><a class="t" href="#buat">Mulai isi</a></article>
+<article><h3>Request tema</h3><strong>Rp990 ribu</strong><ul><li>Dunia, tokoh, dan cara main dibuat khusus</li><li>Semua isi paket Tema siap</li><li>Uang muka 30%, kembali penuh kalau adegan pertama tidak cocok</li><li>3 kali revisi</li><li>Jadi 10 hari setelah adegan pertama disetujui</li></ul><a class="t" href="#minta">Ceritakan idemu</a></article></div>
+<p class="c">Harga pembukaan. Tidak ada biaya tambahan per tamu.</p></div></section>
+
+<style>
+#siapa{padding:72px 0}#siapa .isi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px}#siapa p{margin-top:16px;max-width:50ch}#siapa .dua{margin-top:22px}
+#siapa details{border-bottom:2px solid #cfdcdc}#siapa details p{margin:0 0 18px}@media(max-width:820px){#siapa .isi{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--biru);color:#fff;padding:30px 0}footer .isi{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}footer b{font:400 21px "Bagel Fat One",Georgia,sans-serif;margin-right:auto}footer a{min-height:44px;display:flex;align-items:center;font-weight:600}
+#layar{border:0;padding:0;inset:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;background:var(--biru);color:#fff}#layar[open]{display:flex;flex-direction:column}#layar::backdrop{background:var(--biru)}
+#layar div{display:flex;align-items:center;gap:10px;padding:6px 12px}#layar b{margin-right:auto;font:400 19px "Bagel Fat One",Georgia,sans-serif}#layar button{min-height:44px;padding:0 16px;background:var(--oren);color:var(--biru)}#layar iframe{flex:1;border:0;width:100%}
+</style>
+<section id="siapa"><div class="isi"><div><h2>Dibuat oleh Webgenz</h2><p>Undang Mengundang adalah salah satu produk Webgenz, usaha rintisan dari Kalimantan Selatan yang juga membuat website dan aplikasi untuk UMKM.</p><p>Layanan ini baru dibuka, jadi belum ada testimoni. Yang bisa kalian nilai adalah hasilnya: semua contoh di atas bisa dimainkan sekarang. Gambar dan kodenya dibuat dengan bantuan AI, lalu kami periksa.</p><div class="dua"><a class="t" href="https://webgenz.my.id" target="_blank" rel="noopener">Lihat Webgenz</a><a class="t k" href="https://instagram.com/webgenz.id" target="_blank" rel="noopener">Instagram @webgenz.id</a></div></div>
+<div><details open><summary>Tamu yang tidak terbiasa HP bisa buka?</summary><p>Bisa. Di setiap undangan ada tombol "Langsung ke undangan" yang membawa tamu ke tanggal, tempat, dan peta tanpa bermain.</p></details><details><summary>Tamu perlu memasang aplikasi?</summary><p>Tidak. Undangannya dibuka dari tautan di WhatsApp, langsung di peramban.</p></details><details><summary>Bisa ganti isi setelah jadi?</summary><p>Bisa, selama masa aktif. Kirim perubahannya lewat WhatsApp, kami yang memperbarui.</p></details><details><summary>Bisa untuk acara selain nikah?</summary><p>Bisa untuk lamaran, khitanan, ulang tahun, dan wisuda. Kalimatnya kami sesuaikan.</p></details></div></div></section>
+<footer><div class="isi"><b>Undang Mengundang</b><a href="https://webgenz.my.id" target="_blank" rel="noopener">webgenz.my.id</a><a href="https://wa.me/6288234448888" target="_blank" rel="noopener">WhatsApp 0882 3444 8888</a></div></footer>
+<dialog id="layar"><div><b id="judullayar"></b><button type="button" id="pakai">Pakai ini</button><button type="button" id="tutup">Tutup</button></div><iframe id="mainan" title="Undangan"></iframe></dialog>
+
+<script>
+{
+const WA='6288234448888',$=i=>document.getElementById(i);
+const T=[['jukung','Jukung Limau','Dayung jukung melewati pasar terapung.','Adat'],['kereta','Kereta Senja','Tahan tombolnya, kereta singgah di tiap kisah.','Romantis'],['lentera','Sepuluh Lentera','Nyalakan lentera satu per satu. Tanpa gambar orang.','Islami'],['buku','Buku Pop-up','Balik halaman, adegannya berdiri sendiri.','Seru'],['wayang','Malam Blencong','Geser lampu di balik kelir wayang.','Adat'],['surat','Surat Bersegel','Tahan segel lilin sampai suratnya terbuka.','Klasik'],['piksel','Level Terakhir','Lompat dan kumpulkan hati sampai pelaminan.','Seru'],['kebun','Kebun Ibu','Ketuk tanah, bunganya tumbuh.','Romantis'],['puncak','Puncak Pertama','Mendaki berdua sampai matahari terbit.','Seru'],['rasi','Rasi Kita','Sambungkan bintang menjadi satu bentuk.','Romantis'],['koran','Kabar Bahagia','Gosok foto di halaman depan koran.','Klasik'],['piringan','Lagu Kita','Putar piringan hitam dengan jari.','Klasik']];
+const nama=i=>T.find(t=>t[0]===i)[1],el=(t,a,...k)=>{const e=Object.assign(document.createElement(t),a);e.append(...k);return e},gbr=(t,l)=>el('img',{src:`thumb/${t[0]}.jpg`,alt:l||'',loading:'lazy',width:360,height:640});
+let saring='Semua';
+[['buku',-150,14,-11],['kereta',150,16,10],['lentera',-78,-6,-5],['piksel',78,-4,5],['wayang',0,-14,0]].forEach(([i,x,y,a])=>{const t=T.find(t=>t[0]===i),b=el('button',{type:'button',ariaLabel:'Coba '+t[1],onclick:()=>buka(i)},gbr(t));b.firstChild.loading='eager';b.style.cssText=`--x:calc(${x}*clamp(.62px,.105vw,1.25px));--y:${y}px;--a:${a}deg`;$('kipas').append(b)});
+function kartu(){$('saring').replaceChildren(...['Semua','Romantis','Islami','Adat','Klasik','Seru'].map(s=>{const b=el('button',{type:'button',onclick:()=>{saring=s;kartu()}},s);b.setAttribute('aria-pressed',s===saring);return b}));
+ $('kartu').replaceChildren(...T.filter(t=>saring==='Semua'||t[3]===saring).map(t=>el('article',{},el('button',{type:'button',className:'lihat',ariaLabel:'Coba '+t[1],onclick:()=>buka(t[0])},gbr(t,'Tema '+t[1])),el('h3',{},t[1]),el('p',{},t[2]),el('div',{className:'dua'},el('button',{type:'button',onclick:()=>buka(t[0])},'Mainkan'),el('button',{type:'button',className:'k',onclick:()=>pakai(t[0])},'Pakai')))))}
+kartu();
+$('pilih').append(...T.map(t=>el('option',{value:t[0]},t[1])));
+$('pita').append(...T.map(t=>{const b=el('button',{type:'button',ariaLabel:t[1],onclick:()=>{$('pilih').value=t[0];ganti()}},gbr(t));b.dataset.t=t[0];return b}));
+$('kisah').append(...['Pertama bertemu','Mulai dekat','Masa sulit','Lamaran'].map((s,i)=>el('div',{className:'bab'},el('label',{},'Judul bagian '+(i+1),el('input',{id:'kj'+i,maxLength:40,autocomplete:'off',placeholder:s})),el('label',{},'Ceritanya',el('textarea',{id:'ki'+i,maxLength:140,rows:2,placeholder:'Satu atau dua kalimat'})))));
+const F=['a','b','tgl','tempat','akad','resepsi','alamat','untuk','ortuA','ortuB'];
+function data(){const d={tanda:'Pratinjau Undang Mengundang'};for(const f of F){const v=$(f).value.trim();if(v)d[f]=v}
+ if(d.a||d.b){d.ortuA=d.ortuA||'';d.ortuB=d.ortuB||''}
+ d.kisah=[0,1,2,3].map(i=>{const j=$('kj'+i).value.trim(),s=$('ki'+i).value.trim();return j||s?[j,s]:null});return d}
+let siap=false;const kirim=w=>w.contentWindow?.postMessage({um:data()},'*');
+addEventListener('message',e=>{if(!e.data||!e.data.umSiap)return;if(e.source===$('lihat').contentWindow){siap=true;kirim($('lihat'))}else if(e.source===$('mainan').contentWindow&&milikku)kirim($('mainan'))});
+let muat='';function ganti(){const t=$('pilih').value;if(t!==muat){muat=t;siap=false;const f=$('lihat').cloneNode();f.src='undangan.html#tema='+t;$('lihat').replaceWith(f)}
+ document.querySelectorAll('#pita button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));tulis()}
+function teks(){const d=data(),L=[['Tema',nama($('pilih').value)],['Mempelai',[d.a,d.b].filter(Boolean).join(' & ')],['Tanggal',d.tgl],['Akad',d.akad],['Resepsi',d.resepsi],['Tempat',[d.tempat,d.alamat].filter(Boolean).join(', ')],['Orang tua',[d.ortuA,d.ortuB].filter(Boolean).join(' / ')]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]);d.kisah.forEach((k,i)=>{if(k)L.push('Kisah '+(i+1)+': '+k.filter(Boolean).join('. '))});return 'Halo Undang Mengundang, aku mau pesan undangan.\n\n'+L.join('\n')}
+function tulis(){$('pesan').href='https://wa.me/'+WA+'?text='+encodeURIComponent(teks())}
+let jeda=0;$('isian').addEventListener('input',()=>{tulis();clearTimeout(jeda);jeda=setTimeout(()=>siap&&kirim($('lihat')),180)});
+$('pilih').addEventListener('change',ganti);$('isian').onsubmit=$('fminta').onsubmit=e=>e.preventDefault();
+$('pesan').addEventListener('click',e=>{if(!$('a').value.trim()||!$('b').value.trim()){e.preventDefault();$('status').textContent='Isi dulu nama kedua mempelai, ya.';($('a').value.trim()?$('b'):$('a')).focus()}});
+$('salin').onclick=async()=>{try{await navigator.clipboard.writeText(teks());$('status').textContent='Isian tersalin. Tempel di WhatsApp 0882 3444 8888.'}catch{$('status').textContent='Belum bisa menyalin di sini. Pakai tombol WhatsApp.'}};
+let milikku=false,kini='';function buka(t,m=false){milikku=m;kini=t;$('judullayar').textContent=nama(t);$('pakai').hidden=m;const f=$('mainan').cloneNode();f.src='undangan.html#tema='+t;$('mainan').replaceWith(f);$('layar').showModal()}
+const tutup=()=>$('layar').close();$('tutup').onclick=tutup;$('layar').addEventListener('close',()=>{const f=$('mainan').cloneNode();f.removeAttribute('src');$('mainan').replaceWith(f)});
+function pakai(t){$('pilih').value=t;ganti();$('buat').scrollIntoView();$('pita').querySelector(`[data-t=${t}]`).scrollIntoView({block:'nearest',inline:'center'})}
+$('pakai').onclick=()=>{tutup();pakai(kini)};$('penuh').onclick=()=>buka($('pilih').value,true);
+const minta=()=>{$('kirimminta').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Halo Undang Mengundang, aku mau request tema.\n\nIdeku: '+($('idemu').value.trim()||'nanti aku ceritakan'))};$('idemu').oninput=minta;minta();
+$('ide').append(...['Pantai dan ombak','Kedai kopi kami','Lapangan bola','Kampus dan toga','Rumah gadang'].map(s=>el('button',{type:'button',onclick:()=>{$('idemu').value=($('idemu').value.trim()?$('idemu').value.trim()+', ':'')+s.toLowerCase();minta()}},s)));
+// pratinjau baru dimuat saat hampir terlihat, supaya halaman ringan
+const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){io.disconnect();ganti()}},{rootMargin:'500px'});io.observe($('buat'));tulis();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

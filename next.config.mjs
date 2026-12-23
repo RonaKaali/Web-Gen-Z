@@ -10,6 +10,14 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  // Undang Mengundang: file statis di public/undangan
+  async redirects() {
+    return [
+      { source: "/undangan", destination: "/undangan/index.html", permanent: false },
+      // tautan pasangan, contoh: /u/laras-bima?untuk=Dina
+      { source: "/u/:slug", destination: "/undangan/undangan.html?u=:slug", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;
