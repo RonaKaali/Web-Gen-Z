@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Buka Instagram</title>
+<link rel="icon" href="/favicon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:#0e3d43;color:#fff;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+svg{width:84px;height:auto}
+h1{font-size:28px;line-height:1.15;overflow-wrap:anywhere}
+a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:14px;color:inherit;font-weight:700}
+#app{width:min(330px,100%);margin-top:8px;background:#f59e0b;color:#0e3d43;font-size:18px;text-decoration:none}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1024 1024" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="138" aria-hidden="true"><polyline points="196,352 352,742 512,430 672,742 840,300" stroke="#fff"/><polyline points="916,463 852,268 675,371" stroke="#f59e0b"/></svg>
+<h1 id="nama">Buka Instagram</h1>
+<p id="info" role="status">Membuka aplikasi Instagram</p>
+<a id="app" href="https://www.instagram.com/webgenz.id/">Buka aplikasi Instagram</a>
+<a id="web" href="https://www.instagram.com/webgenz.id/">Buka di browser saja</a>
+<script>
+{
+/* Alamat: /ig#namaakun. Tanda ! di belakang berarti lompatan otomatis tidak jalan, jadi tunggu ketukan. */
+const $=i=>document.getElementById(i),h=location.hash.slice(1),berhenti=h.endsWith('!'),n=h.replace(/!$/,''),
+ akun=/^[A-Za-z0-9._]{1,30}$/.test(n)?n:'webgenz.id',web='https://www.instagram.com/'+akun+'/',ua=navigator.userAgent,
+ android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua),
+ buka=cadangan=>'intent://www.instagram.com/'+akun+'/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url='+encodeURIComponent(cadangan)+';end';
+$('nama').textContent='@'+akun;$('web').href=web;
+$('app').href=android?buka(web):ios?'instagram://user?username='+akun:web;
+const siap=()=>{$('info').textContent='Ketuk tombol ini untuk membukanya'};
+if(!android&&!ios)location.replace(web);
+else if(berhenti)siap();
+else{
+ location.replace(android?buka(location.origin+location.pathname+'#'+akun+'!'):'instagram://user?username='+akun);
+ setTimeout(siap,1800);
+}
+addEventListener('hashchange',siap);
+/* Setelah kembali dari Instagram, halaman ini menutup diri supaya langsung balik ke Dapur. */
+let pergi=false;
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){pergi=true;return}
+ if(!pergi)return;
+ window.close();setTimeout(()=>{$('info').textContent='Sudah selesai? Tutup halaman ini untuk kembali'},400);
+});
+}
+</script>
+</body>
+</html>
