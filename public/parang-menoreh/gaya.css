@@ -51,6 +51,8 @@ h2{font-size:clamp(35px,9.6vw,60px)}
 
 form{background:var(--kuning);color:#000;scroll-margin-top:12px;align-self:start}form .dlm{padding:26px 20px 26px}#trip form h2{color:#000;margin-bottom:20px}
 label,.lb{display:block;font-weight:700}.baris{margin-bottom:16px}input:not([type=checkbox]){display:block;width:100%;min-height:54px;margin-top:6px;border:2.5px solid #000;border-radius:0;padding:0 14px;background:#fff;color:#000;font-weight:600;-webkit-appearance:none;appearance:none}
+/* hanya iPhone dan iPad: tulisan tanggal di tengah kotak dan rata kiri seperti kolom lain */
+@supports (-webkit-touch-callout:none){#tg{display:flex;align-items:center}#tg::-webkit-date-and-time-value{margin:0;text-align:left}}
 .hitung{display:grid;grid-template-columns:58px 1fr 58px;margin-top:6px}.hitung input{margin:0!important;text-align:center;font-size:22px!important;font-weight:800!important;border-width:2.5px 0!important;-moz-appearance:textfield}.hitung input::-webkit-inner-spin-button{appearance:none}.hitung button{border:0;background:#000;color:var(--kuning);font-size:29px;font-weight:700;min-height:54px;cursor:pointer}.hitung button:active{background:#333}
 .cek{display:flex;gap:12px;align-items:center;min-height:48px;margin-bottom:12px}.cek[hidden]{display:none}.cek input{width:26px;height:26px;accent-color:#000;flex:none}
 #konvoi{--n:1;display:flex;align-items:flex-end;gap:4px;min-height:62px;padding-bottom:7px;border-bottom:9px solid #000;margin:22px 0 14px;overflow:hidden}#lebih{font-weight:800;font-size:20px;padding:0 0 8px 6px}
