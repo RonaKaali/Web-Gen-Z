@@ -344,6 +344,7 @@ export function buatKantor(wadah, AGEN, { onPilih } = {}) {
   matahari.castShadow = true;
   matahari.shadow.mapSize.set(1536, 1536);
   Object.assign(matahari.shadow.camera, { left: -18, right: 18, top: 14, bottom: -14, near: 1, far: 60 });
+  matahari.shadow.camera.updateProjectionMatrix();
   scene.add(matahari);
 
   const tulisPapan = buatRuangan(scene);
