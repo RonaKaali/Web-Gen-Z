@@ -16,15 +16,18 @@ const TAHAP = {
   closing: "Closing",
   tidak_jadi: "Tidak jadi",
 };
+// Tujuh agen, satu untuk tiap maskot Webgenz. Semua dijalankan oleh Claude dari chat Claude milik Rona.
 const AGEN = [
-  ["Kepala Staf", "Brief pagi, rapat Senin, catat bottleneck"],
-  ["Prospek", "15 sampai 20 calon klien per hari dengan draf pesan"],
-  ["Pesanan", "Contoh halaman khusus dan proposal untuk yang membalas"],
-  ["Produk", "Bangun website dan sistem dari template"],
-  ["Konten", "Paket konten mingguan untuk media sosial"],
-  ["Keuangan", "Draf tagihan dan catatan uang masuk"],
-  ["Layanan klien", "Permintaan edit dan laporan bulanan klien"],
+  { kode: "gen", nama: "Gen", peran: "Kepala Staf", tugas: "Brief pagi, rapat Senin, cari bottleneck uang masuk", baju: "#17585c", aksen: "#f59e0b", kulit: "#c98a5b", rambut: "#2a1d18", karpet: "#cfe3e0" },
+  { kode: "webo", nama: "Webo", peran: "Pencari klien", tugas: "Cari calon klien aktif dan siapkan draf pesan pertama", baju: "#f7f3e8", aksen: "#f59e0b", kulit: "#cbd5d2", rambut: "#cbd5d2", karpet: "#fde9c4" },
+  { kode: "nisa", nama: "Nisa", peran: "Desain dan closing", tugas: "Contoh halaman khusus dan proposal untuk yang membalas", baju: "#e2694a", aksen: "#ffd98a", kulit: "#e0a77c", rambut: "#f3c04b", karpet: "#fbd9cf" },
+  { kode: "zia", nama: "Zia", peran: "Produksi", tugas: "Bangun website dan aplikasi klien dari template", baju: "#1f6d6a", aksen: "#f59e0b", kulit: "#d79a6c", rambut: "#33201a", karpet: "#d3ebe6" },
+  { kode: "bima", nama: "Bima", peran: "Sistem dan keuangan", tugas: "Catat uang masuk, siapkan tagihan, rawat sistem klien", baju: "#f59e0b", aksen: "#e2694a", kulit: "#b87a4e", rambut: "#1b1719", karpet: "#ffe7b8" },
+  { kode: "tari", nama: "Tari", peran: "Konten", tugas: "Video, desain feed, dan caption mingguan", baju: "#f6d9a4", aksen: "#e2694a", kulit: "#a5683f", rambut: "#3a1f1a", karpet: "#f8ecd5" },
+  { kode: "jaka", nama: "Jaka", peran: "Layanan klien", tugas: "Permintaan edit klien dan laporan bulanan", baju: "#6b8f4e", aksen: "#e2694a", kulit: "#c58455", rambut: "#241a17", karpet: "#dfe9d3" },
 ];
+const AGEN_KODE = Object.fromEntries(AGEN.map((a) => [a.kode, a]));
+const STATUS_TUGAS = { antre: "Antre", dikerjakan: "Dikerjakan", menunggu_rona: "Menunggu kamu", selesai: "Selesai", batal: "Batal" };
 const TARGET = 1000000000;
 const KUNCI_SIMPAN = "webgenz-agentai-kunci";
 
@@ -81,7 +84,9 @@ if (!kunci) {
 }
 
 function mulai(sb) {
-  const data = { calon: [], klien: [], uang: [] };
+  const data = { calon: [], klien: [], uang: [], tugas: [], kabar: [] };
+  let kantor = null;
+  let agenTerpilih = null;
 
   async function jalankan(janji, ok) {
     const { error } = await janji;
@@ -108,6 +113,12 @@ function mulai(sb) {
     data.calon = c.data;
     data.klien = k.data;
     data.uang = u.data;
+    const [tg, kb] = await Promise.all([
+      sb.from("tugas_agen").select("*").order("dibuat", { ascending: false }).limit(300),
+      sb.from("kabar_agen").select("*").order("dibuat", { ascending: false }).limit(100),
+    ]);
+    data.tugas = tg.error ? [] : tg.data;
+    data.kabar = kb.error ? [] : kb.data;
     gambarSemua();
   }
 
@@ -129,11 +140,164 @@ function mulai(sb) {
     $("#siapa").textContent = ada ? sesi.user.email : "";
     if (ada) {
       tampil("#layar-utama");
-      setTimeout(muat, 0);
+      setTimeout(() => {
+        muat();
+        nyalakanKantor();
+        dengarkan();
+      }, 0);
     } else {
       tampil("#layar-masuk");
     }
   });
+
+  // ---------- Kantor 3D ----------
+  async function nyalakanKantor() {
+    if (kantor) return;
+    try {
+      const { buatKantor } = await import("./kantor.js");
+      kantor = buatKantor($("#ruang"), AGEN, { onPilih: pilihAgen });
+      gambarKantor();
+    } catch (err) {
+      $("#ruang").replaceChildren(h("p", { style: "padding:20px" }, "Ruang 3D tidak bisa dibuka di browser ini. Daftar agen tetap ada di samping."));
+    }
+  }
+
+  let saluran = null;
+  function dengarkan() {
+    if (saluran) return;
+    let jeda;
+    const muatNanti = () => {
+      clearTimeout(jeda);
+      jeda = setTimeout(muat, 400);
+    };
+    saluran = sb
+      .channel("kantor-agen")
+      .on("postgres_changes", { event: "*", schema: "public", table: "tugas_agen" }, muatNanti)
+      .on("postgres_changes", { event: "*", schema: "public", table: "kabar_agen" }, muatNanti)
+      .subscribe();
+    setInterval(() => !document.hidden && muat(), 90000);
+  }
+
+  function statusAgen(kode) {
+    const milik = data.tugas.filter((t) => t.agen === kode);
+    const cari = (st) => milik.find((t) => t.status === st);
+    const t = cari("menunggu_rona") || cari("dikerjakan") || cari("antre");
+    const status = !t ? "santai" : t.status === "dikerjakan" ? "bekerja" : t.status;
+    return { status, judul: t?.judul || "" };
+  }
+
+  function pilihAgen(kode) {
+    agenTerpilih = kode;
+    gambarPanel();
+    const belum = data.kabar.filter((k) => k.agen === kode && !k.dibaca).map((k) => k.id);
+    if (belum.length) sb.from("kabar_agen").update({ dibaca: true }).in("id", belum).then(() => muat());
+    if (innerWidth < 900) $("#panel-agen").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function gambarKantor() {
+    const status = Object.fromEntries(AGEN.map((a) => [a.kode, statusAgen(a.kode)]));
+    if (kantor) {
+      kantor.perbarui(status);
+      const total = data.uang.reduce((s, u) => s + Number(u.jumlah), 0);
+      kantor.papan(total / TARGET, `${rupiah(total)} masuk`);
+    }
+    const belum = data.kabar.filter((k) => !k.dibaca).length;
+    $("#jumlah-kabar").hidden = !belum;
+    $("#jumlah-kabar").textContent = belum;
+    const feed = data.kabar.slice(0, 12);
+    $("#daftar-kabar").replaceChildren(
+      ...(feed.length
+        ? feed.map((k) => h("div", { className: "kabar" + (k.dibaca ? "" : " baru") },
+            h("span", { className: "siapa-agen", style: `color:${AGEN_KODE[k.agen]?.baju === "#f7f3e8" ? "#9a5b00" : AGEN_KODE[k.agen]?.baju}` }, AGEN_KODE[k.agen]?.nama || k.agen),
+            h("span", {}, k.isi, h("span", { className: "ket" }, " · " + new Date(k.dibuat).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))),
+          ))
+        : [h("small", { className: "kosong" }, "Belum ada kabar.")]),
+    );
+    gambarPanel();
+  }
+
+  function gambarPanel() {
+    const panel = $("#panel-agen");
+    if (!agenTerpilih) {
+      panel.replaceChildren(
+        h("h3", {}, "Tim agen AI"),
+        h("p", { className: "ket" }, "Ketuk salah satu agen di ruangan, atau pilih di bawah, untuk memberi tugas dan membaca laporannya."),
+        h("div", { className: "grid", style: "margin-top:10px;gap:8px" },
+          AGEN.map((a) => {
+            const st = statusAgen(a.kode);
+            return h("button", { className: "halus", style: "justify-content:flex-start;display:flex;gap:10px;align-items:center;text-align:left;border-radius:14px;min-height:52px", onclick: () => pilihAgen(a.kode) },
+              h("span", { className: "titik", style: `background:${a.baju};outline:2px solid ${a.aksen}` }),
+              h("span", {}, h("b", {}, `${a.nama}, ${a.peran}`), h("br"), h("small", { className: "ket" }, { santai: "Santai", bekerja: "Sedang bekerja", antre: "Ada tugas antre", menunggu_rona: "Menunggu kamu" }[st.status])));
+          })),
+        h("p", { className: "jujur" }, "Agen di sini dijalankan oleh Claude dari chat Claude-mu. Tugas yang kamu beri masuk antrean. Claude mengambilnya saat kamu minta di chat atau saat jadwal rutin berjalan, lalu menulis laporannya di sini. Pesan ke calon klien dan semua urusan uang tetap menunggu persetujuanmu."),
+      );
+      return;
+    }
+    const a = AGEN_KODE[agenTerpilih];
+    const tugas = data.tugas.filter((t) => t.agen === a.kode);
+    const aktif = tugas.filter((t) => !["selesai", "batal"].includes(t.status));
+    const lewat = tugas.filter((t) => ["selesai", "batal"].includes(t.status)).slice(0, 5);
+    const kabar = data.kabar.filter((k) => k.agen === a.kode).slice(0, 6);
+    const form = h("form", { className: "grid", style: "gap:8px;margin:12px 0" },
+      h("label", {}, "Tugas baru untuk " + a.nama, h("input", { name: "judul", required: true, maxLength: 300, placeholder: contohTugas(a.kode) })),
+      h("label", {}, "Detail (boleh kosong)", h("textarea", { name: "detail" })),
+      h("button", {}, "Beri tugas"));
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(form));
+      if (await jalankan(sb.from("tugas_agen").insert({ agen: a.kode, judul: f.judul.trim(), detail: f.detail.trim() || null, dari: "rona" }), `Tugas masuk antrean ${a.nama}`)) form.reset();
+    });
+    panel.replaceChildren(
+      h("div", { className: "aksi", style: "justify-content:space-between" },
+        h("h3", { style: "margin:0" }, h("span", { className: "titik", style: `background:${a.baju};outline:2px solid ${a.aksen}` }), `${a.nama}, ${a.peran}`),
+        h("button", { className: "halus kecil", onclick: () => { agenTerpilih = null; gambarPanel(); } }, "Semua agen")),
+      h("p", { className: "ket" }, a.tugas),
+      form,
+      h("h3", { style: "font-size:16px;margin-top:6px" }, "Tugas berjalan"),
+      aktif.length ? aktif.map(kartuTugas) : h("small", { className: "kosong" }, "Tidak ada tugas berjalan."),
+      kabar.length ? h("h3", { style: "font-size:16px;margin-top:16px" }, "Laporan") : null,
+      kabar.map((k) => h("div", { className: "kabar" }, h("span", {}, k.isi, h("span", { className: "ket" }, " · " + new Date(k.dibuat).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))))),
+      lewat.length ? h("h3", { style: "font-size:16px;margin-top:16px" }, "Selesai") : null,
+      lewat.map(kartuTugas),
+    );
+  }
+
+  function contohTugas(kode) {
+    return {
+      gen: "Rangkum angka minggu ini dan bottleneck-nya",
+      webo: "Cari 15 lapangan padel aktif di Jawa Tengah",
+      nisa: "Buat contoh halaman booking untuk Mancasan Minisoccer",
+      zia: "Perbarui halaman Parang Menoreh",
+      bima: "Siapkan daftar tagihan bulan Januari",
+      tari: "Buat 3 ide konten minggu ini",
+      jaka: "Siapkan laporan bulanan untuk Parang Menoreh",
+    }[kode];
+  }
+
+  function kartuTugas(t) {
+    const jawab = h("form", { className: "grid", style: "gap:6px;margin-top:8px" },
+      h("textarea", { name: "jawaban", placeholder: "Jawabanmu untuk agen", required: true, style: "min-height:56px" }),
+      h("button", { className: "kecil" }, "Kirim jawaban"));
+    jawab.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const isi = new FormData(jawab).get("jawaban").trim();
+      const detail = [t.detail, `Jawaban Rona (${new Date().toLocaleString("id-ID")}): ${isi}`].filter(Boolean).join("\n\n");
+      jalankan(sb.from("tugas_agen").update({ detail, status: "antre" }).eq("id", t.id), "Jawaban terkirim, tugas kembali ke antrean");
+    });
+    const linkHasil = /^https?:\/\//i.test(t.link_hasil || "") ? h("a", { href: t.link_hasil, target: "_blank", rel: "noopener noreferrer" }, "Buka hasil") : null;
+    return h("div", { className: "tugas" },
+      h("div", { className: "aksi", style: "justify-content:space-between;margin:0" }, h("b", {}, t.judul), h("span", { className: "lencana " + t.status }, STATUS_TUGAS[t.status])),
+      t.detail ? h("p", { className: "ket" }, t.detail) : null,
+      t.laporan ? h("p", {}, t.laporan) : null,
+      linkHasil ? h("p", {}, linkHasil) : null,
+      t.status === "menunggu_rona" ? jawab : null,
+      !["selesai", "batal"].includes(t.status)
+        ? h("div", { className: "aksi" },
+            h("button", { className: "halus kecil", onclick: () => jalankan(sb.from("tugas_agen").update({ status: "selesai" }).eq("id", t.id), "Ditandai selesai") }, "Tandai selesai"),
+            t.status === "antre" ? h("button", { className: "bahaya kecil", onclick: () => confirm("Batalkan tugas ini?") && jalankan(sb.from("tugas_agen").update({ status: "batal" }).eq("id", t.id), "Tugas dibatalkan") }, "Batalkan") : null)
+        : null,
+    );
+  }
 
   // ---------- Menu ----------
   $("#menu").addEventListener("click", (e) => {
@@ -221,6 +385,7 @@ function mulai(sb) {
 
   // ---------- Gambar ----------
   function gambarSemua() {
+    gambarKantor();
     gambarRingkasan();
     gambarCalon();
     gambarKlien();
@@ -265,7 +430,11 @@ function mulai(sb) {
     };
     $("#r-minggu").replaceChildren(...baris(senin));
     $("#r-semua").replaceChildren(...baris(null));
-    $("#r-agen").replaceChildren(...AGEN.map(([n, t]) => h("div", {}, h("b", {}, n), h("span", { className: "ket" }, t), h("div", {}, h("span", { className: "lencana" }, "Menunggu persetujuan")))));
+    $("#r-agen").replaceChildren(...AGEN.map((a) => {
+      const st = statusAgen(a.kode);
+      return h("div", {}, h("b", {}, `${a.nama}, ${a.peran}`), h("span", { className: "ket" }, a.tugas),
+        h("div", {}, h("span", { className: "lencana " + (st.status === "bekerja" ? "dikerjakan" : st.status) }, { santai: "Santai", bekerja: "Sedang bekerja", antre: "Ada tugas antre", menunggu_rona: "Menunggu kamu" }[st.status])));
+    }));
   }
 
   function gambarCalon() {

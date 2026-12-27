@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>uji kantor</title>
+<style>body{margin:0;font-family:system-ui}#ruang{position:relative;height:100vh}canvas{display:block}.lapis-label{position:absolute;inset:0;pointer-events:none}.label-agen{position:absolute;left:0;top:0;pointer-events:auto;background:#fff;border:2px solid var(--warna);border-radius:12px;padding:3px 10px;display:flex;flex-direction:column;align-items:center;font-size:11px}.label-agen i{display:none}.label-agen[data-status=menunggu_rona] i{display:block;color:red}</style></head>
+<body><div id="ruang"></div><script type="module">
+import { buatKantor } from "./kantor.js";
+const AGEN = [
+  { kode: "gen", nama: "Gen", peran: "Kepala Staf", tugas: "Brief pagi, rapat Senin, cari bottleneck uang masuk", baju: "#17585c", aksen: "#f59e0b", kulit: "#c98a5b", rambut: "#2a1d18", karpet: "#cfe3e0" },
+  { kode: "webo", nama: "Webo", peran: "Pencari klien", tugas: "Cari calon klien aktif dan siapkan draf pesan pertama", baju: "#f7f3e8", aksen: "#f59e0b", kulit: "#cbd5d2", rambut: "#cbd5d2", karpet: "#fde9c4" },
+  { kode: "nisa", nama: "Nisa", peran: "Desain dan closing", tugas: "Contoh halaman khusus dan proposal untuk yang membalas", baju: "#e2694a", aksen: "#ffd98a", kulit: "#e0a77c", rambut: "#f3c04b", karpet: "#fbd9cf" },
+  { kode: "zia", nama: "Zia", peran: "Produksi", tugas: "Bangun website dan aplikasi klien dari template", baju: "#1f6d6a", aksen: "#f59e0b", kulit: "#d79a6c", rambut: "#33201a", karpet: "#d3ebe6" },
+  { kode: "bima", nama: "Bima", peran: "Sistem dan keuangan", tugas: "Catat uang masuk, siapkan tagihan, rawat sistem klien", baju: "#f59e0b", aksen: "#e2694a", kulit: "#b87a4e", rambut: "#1b1719", karpet: "#ffe7b8" },
+  { kode: "tari", nama: "Tari", peran: "Konten", tugas: "Video, desain feed, dan caption mingguan", baju: "#f6d9a4", aksen: "#e2694a", kulit: "#a5683f", rambut: "#3a1f1a", karpet: "#f8ecd5" },
+  { kode: "jaka", nama: "Jaka", peran: "Layanan klien", tugas: "Permintaan edit klien dan laporan bulanan", baju: "#6b8f4e", aksen: "#e2694a", kulit: "#c58455", rambut: "#241a17", karpet: "#dfe9d3" },
+];
+const k = buatKantor(document.getElementById("ruang"), AGEN, { onPilih: (x) => document.title = "pilih " + x });
+k.perbarui({ webo: { status: "bekerja", judul: "Cari 15 padel" }, nisa: { status: "menunggu_rona", judul: "Setujui contoh" }, zia: { status: "bekerja" }, gen: { status: "antre" } });
+k.papan(0.004, "Rp400.000 masuk");
+window.__k = k;
+</script></body></html>
