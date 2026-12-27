@@ -29,7 +29,7 @@ create table if not exists public.klien (
   owner_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
   calon_id uuid references public.calon_klien (id) on delete set null,
   nama_usaha text not null check (char_length(nama_usaha) between 1 and 200),
-  paket text not null check (paket in ('A', 'B', 'C')),
+  paket text check (paket in ('A', 'B', 'C')), -- kosong untuk klien dengan harga lama
   biaya_awal bigint not null default 0 check (biaya_awal >= 0),
   biaya_bulanan bigint not null default 0 check (biaya_bulanan >= 0),
   mulai date not null default current_date,
@@ -105,3 +105,6 @@ create policy pemilik_klien on public.klien for all to authenticated
 drop policy if exists pemilik_pembayaran on public.pembayaran;
 create policy pemilik_pembayaran on public.pembayaran for all to authenticated
   using ((select auth.uid()) = owner_id) with check ((select auth.uid()) = owner_id);
+
+-- Klien lama (sebelum paket A, B, C) boleh tanpa paket.
+alter table public.klien alter column paket drop not null;

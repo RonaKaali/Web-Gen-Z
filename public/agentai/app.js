@@ -151,8 +151,11 @@ function mulai(sb) {
   });
 
   // ---------- Kantor 3D ----------
+  let kantorDimulai = false;
   async function nyalakanKantor() {
-    if (kantor) return;
+    // Login bisa memicu dua kejadian sekaligus; ruang 3D cukup dibuat sekali.
+    if (kantorDimulai) return;
+    kantorDimulai = true;
     try {
       const { buatKantor } = await import("./kantor.js");
       kantor = buatKantor($("#ruang"), AGEN, { onPilih: pilihAgen });
@@ -247,7 +250,7 @@ function mulai(sb) {
       const f = Object.fromEntries(new FormData(form));
       if (await jalankan(sb.from("tugas_agen").insert({ agen: a.kode, judul: f.judul.trim(), detail: f.detail.trim() || null, dari: "rona" }), `Tugas masuk antrean ${a.nama}`)) form.reset();
     });
-    panel.replaceChildren(
+    panel.replaceChildren(...[
       h("div", { className: "aksi", style: "justify-content:space-between" },
         h("h3", { style: "margin:0" }, h("span", { className: "titik", style: `background:${a.baju};outline:2px solid ${a.aksen}` }), `${a.nama}, ${a.peran}`),
         h("button", { className: "halus kecil", onclick: () => { agenTerpilih = null; gambarPanel(); } }, "Semua agen")),
@@ -259,7 +262,7 @@ function mulai(sb) {
       kabar.map((k) => h("div", { className: "kabar" }, h("span", {}, k.isi, h("span", { className: "ket" }, " · " + new Date(k.dibuat).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))))),
       lewat.length ? h("h3", { style: "font-size:16px;margin-top:16px" }, "Selesai") : null,
       lewat.map(kartuTugas),
-    );
+    ].flat().filter(Boolean));
   }
 
   function contohTugas(kode) {
@@ -483,7 +486,7 @@ function mulai(sb) {
     tbody.replaceChildren(
       ...data.klien.map((k) => h("tr", {},
         h("td", {}, h("b", {}, k.nama_usaha)),
-        h("td", {}, `${k.paket}. ${PAKET[k.paket]?.nama ?? ""}`),
+        h("td", {}, k.paket ? `${k.paket}. ${PAKET[k.paket]?.nama ?? ""}` : "Harga lama"),
         h("td", {}, rupiah(k.biaya_awal)),
         h("td", {}, rupiah(k.biaya_bulanan)),
         h("td", {}, tglTampil(k.mulai)),
@@ -500,6 +503,17 @@ function mulai(sb) {
 
   function gambarUang() {
     const nama = Object.fromEntries(data.klien.map((k) => [k.id, k.nama_usaha]));
+    const perKlien = {};
+    for (const u of data.uang) {
+      const n = nama[u.klien_id] || "Tanpa klien";
+      perKlien[n] = (perKlien[n] || 0) + Number(u.jumlah);
+    }
+    const urut = Object.entries(perKlien).sort((a, b) => b[1] - a[1]);
+    const total = urut.reduce((s, [, v]) => s + v, 0);
+    $("#rincian-uang").replaceChildren(
+      ...urut.map(([n, v]) => h("tr", {}, h("td", {}, n), h("td", { style: "text-align:right;font-weight:800" }, rupiah(v)))),
+      h("tr", { className: "baris-total" }, h("td", {}, "Total"), h("td", { style: "text-align:right" }, rupiah(total))),
+    );
     const jenis = { awal: "Biaya awal", bulanan: "Bulanan", lain: "Lainnya" };
     const tbody = $("#daftar-uang");
     if (!data.uang.length) return tbody.replaceChildren(h("tr", {}, h("td", { colSpan: 6 }, h("small", { className: "kosong" }, "Belum ada uang masuk yang dicatat."))));

@@ -10,7 +10,21 @@
 <style>
 :root{color-scheme:light;--tua:#0e3d43;--oren:#f59e0b;--muda:#ffd98a;--koral:#c8452b;--krem:#fff6e2;--hijau:#1c6b52;--abu:#5b7275;--garis:#d9e2e2}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:#f4f7f7;color:var(--tua);font:500 15px/1.45 Figtree,system-ui,sans-serif}
+body{margin:0;color:var(--tua);font:500 15px/1.45 Figtree,system-ui,sans-serif;min-height:100vh;
+  background:
+    radial-gradient(circle at 8% 18%, #ffd98a66 0 180px, transparent 181px),
+    radial-gradient(circle at 92% 30%, #e2694a26 0 220px, transparent 221px),
+    radial-gradient(circle at 75% 92%, #17585c22 0 260px, transparent 261px),
+    radial-gradient(#0e3d431a 1.5px, transparent 1.6px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #e9f6f4 0%, #fff6e2 100%);
+  background-attachment:fixed}
+header{position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-40px;top:-60px;width:260px;height:180px;border-radius:50%;background:#f59e0b33;pointer-events:none}
+.maskot-baris{display:flex;gap:2px;align-items:flex-end;height:56px;margin-left:12px}
+.maskot-baris img{height:54px;width:auto;display:block;filter:drop-shadow(0 2px 0 #0a2a2e)}
+@media(max-width:700px){.maskot-baris{display:none}}
+.baris-total td{border-top:2px solid var(--tua);font-weight:800;font-size:16px}
+.kartu{box-shadow:0 4px 0 #0e3d4312}
 h1,h2,h3{font-family:"Bagel Fat One",Georgia,sans-serif;font-weight:400;line-height:1.05;margin:0}
 h2{font-size:26px;margin-bottom:14px}h3{font-size:19px;margin-bottom:10px}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -84,7 +98,7 @@ dialog::backdrop{background:#0e3d4366}
 </style>
 </head>
 <body>
-<header><div class="w"><h1>Kantor <span>Agen AI</span> Webgenz</h1><span class="siapa" id="siapa"></span><button class="halus kecil" id="keluar" hidden>Keluar</button></div></header>
+<header><div class="w"><h1>Kantor <span>Agen AI</span> Webgenz</h1><div class="maskot-baris" aria-hidden="true"><img src="/maskot/gen.svg" alt=""><img src="/maskot/webo.svg" alt=""><img src="/maskot/nisa.svg" alt=""><img src="/maskot/zia.svg" alt=""><img src="/maskot/bima.svg" alt=""><img src="/maskot/tari.svg" alt=""><img src="/maskot/jaka.svg" alt=""></div><span class="siapa" id="siapa"></span><button class="halus kecil" id="keluar" hidden>Keluar</button></div></header>
 
 <section id="layar-kunci" class="w" hidden>
   <form class="masuk kartu" id="form-kunci">
@@ -194,6 +208,10 @@ dialog::backdrop{background:#0e3d4366}
   </section>
 
   <section data-isi="uang" hidden>
+    <div class="kartu" style="margin-bottom:14px">
+      <h3>Uang masuk per klien</h3>
+      <table><tbody id="rincian-uang"></tbody></table>
+    </div>
     <div class="kartu" style="margin-bottom:14px">
       <h3>Catat uang masuk</h3>
       <form class="form" id="form-uang">
