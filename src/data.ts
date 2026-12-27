@@ -31,6 +31,7 @@ export const PRODUK = [
 // Hanya proyek milik Rona dan klien Webgenz. Sistem kantor tidak ditampilkan di sini.
 // Isi href hanya kalau situsnya benar-benar bisa dibuka.
 export const KARYA = [
+  { nama: "PT Putra Saijaan Mandiri", isi: "Klien. Surat jalan armada, margin per trip, dan rekap Excel", gambar: "psm", href: "" },
   { nama: "Global CCTV", isi: "Klien. Company profile dan katalog CCTV", gambar: "global-cctv", href: "https://globalcctv.web.id" },
   { nama: "Space PlayStation", isi: "Klien. Pemesanan tempat rental PlayStation", gambar: "space-playstation", href: "https://space-playstation.vercel.app" },
   { nama: "BPKH V Banjarbaru", isi: "Klien. Berita, layanan, dan janji temu", gambar: "bpkh", href: "https://bpkh-v-banjarbaru.vercel.app" },
@@ -52,7 +53,6 @@ export const KARYA_LAIN: [string, string][] = [
   ["Undang Mengundang", "Produk kami. Delapan belas tema undangan pernikahan"],
   ["Balik Lagi", "Produk kami. Demo sistem pelanggan setia"],
   ["Tiket konser 3D", "Produk kami. Demo memilih kursi dan melihat panggung"],
-  ["Surat jalan armada", "Proyek pribadi. Perjalanan, margin, dan ekspor Excel"],
   ["Fleet Tracker", "Proyek pribadi. Pemantauan lokasi armada di peta"],
   ["Ngopi BJM", "Proyek pribadi. Peta tempat ngopi di Banjarmasin"],
   ["Kantor AI 3D", "Proyek pribadi. Asisten WhatsApp dengan tampilan kantor 3D"],
