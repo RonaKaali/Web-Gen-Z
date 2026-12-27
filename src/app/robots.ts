@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/dapur", "/undangan/pasangan/*.json"],
+      disallow: ["/dapur", "/agentai", "/undangan/pasangan/*.json"],
     },
     sitemap: "https://www.webgenz.my.id/sitemap.xml",
   };

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kantor Agen AI Webgenz</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--tua:#0e3d43;--oren:#f59e0b;--muda:#ffd98a;--koral:#c8452b;--krem:#fff6e2;--hijau:#1c6b52;--abu:#5b7275;--garis:#d9e2e2}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#f4f7f7;color:var(--tua);font:500 15px/1.45 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bagel Fat One",Georgia,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:26px;margin-bottom:14px}h3{font-size:19px;margin-bottom:10px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:40px;padding:0 16px;font-weight:800;background:var(--tua);color:#fff}
+button.halus{background:#fff;color:var(--tua);border:1.5px solid var(--garis)}
+button.bahaya{background:#fff;color:var(--koral);border:1.5px solid #f0c7bd}
+button.kecil{min-height:32px;padding:0 12px;font-size:13px}
+button:disabled{opacity:.5;cursor:wait}
+input,select,textarea{width:100%;border:1.5px solid var(--garis);border-radius:12px;padding:9px 12px;background:#fff;min-height:42px}
+textarea{min-height:70px;resize:vertical}
+label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13px}
+:focus-visible{outline:3px solid var(--koral);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:0 18px}
+header{background:var(--tua);color:#fff}
+header .w{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+header h1{font-size:24px;margin-right:auto}header h1 span{color:var(--muda)}
+header .siapa{font-size:13px;opacity:.85}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:14px 0}
+nav button{background:#fff;color:var(--tua);border:1.5px solid var(--garis)}
+nav button[aria-pressed=true]{background:var(--oren);border-color:var(--oren)}
+main{padding-bottom:60px}
+.kartu{background:#fff;border:1.5px solid var(--garis);border-radius:20px;padding:18px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.angka{font-size:28px;font-weight:800;line-height:1.1}
+.ket{color:var(--abu);font-size:13px}
+.bar{height:14px;background:#e7eeee;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--oren);border-radius:99px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.form .lebar{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--abu);font-weight:800;padding:8px;border-bottom:1.5px solid var(--garis);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid #edf2f2;vertical-align:top}
+td select{min-height:34px;padding:4px 8px;width:auto}
+.gulir{overflow-x:auto}
+.aksi{display:flex;gap:6px;flex-wrap:wrap}
+.lencana{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:800;background:#e7eeee}
+.lencana.aktif{background:#dcf1e8;color:var(--hijau)}.lencana.lewat{background:#fde3dc;color:var(--koral)}
+.saring{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.saring select,.saring input{width:auto;min-width:160px}
+.pesan{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--tua);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;z-index:9}
+.masuk{max-width:420px;margin:70px auto;display:grid;gap:12px}
+.agen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.agen div{border:1.5px dashed var(--garis);border-radius:14px;padding:12px}
+.agen b{display:block}
+small.kosong{color:var(--abu)}
+dialog{border:0;border-radius:20px;padding:20px;max-width:560px;width:calc(100% - 30px)}
+dialog::backdrop{background:#0e3d4366}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Kantor <span>Agen AI</span> Webgenz</h1><span class="siapa" id="siapa"></span><button class="halus kecil" id="keluar" hidden>Keluar</button></div></header>
+
+<section id="layar-kunci" class="w" hidden>
+  <form class="masuk kartu" id="form-kunci">
+    <h2>Sambungkan database</h2>
+    <p class="ket">Tempel Publishable key dari Supabase: Project Settings, lalu API Keys. Cukup sekali di browser ini.</p>
+    <label>Publishable key<input name="kunci" required autocomplete="off" placeholder="sb_publishable_..."></label>
+    <button>Simpan</button>
+  </form>
+</section>
+
+<section id="layar-masuk" class="w" hidden>
+  <form class="masuk kartu" id="form-masuk">
+    <h2>Masuk</h2>
+    <p class="ket">Hanya akun Rona yang punya data di sini.</p>
+    <label>Email<input type="email" name="email" required autocomplete="username"></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+    <button>Masuk</button>
+    <button type="button" class="halus kecil" id="ganti-kunci">Ganti kunci database</button>
+  </form>
+</section>
+
+<main id="layar-utama" class="w" hidden>
+  <nav id="menu">
+    <button data-tab="ringkasan" aria-pressed="true">Ringkasan</button>
+    <button data-tab="calon" aria-pressed="false">Calon klien</button>
+    <button data-tab="klien" aria-pressed="false">Klien</button>
+    <button data-tab="uang" aria-pressed="false">Uang masuk</button>
+  </nav>
+
+  <section data-isi="ringkasan">
+    <div class="kartu" style="margin-bottom:14px">
+      <h3>Menuju Rp1 miliar pertama</h3>
+      <div class="angka" id="r-total">Rp0</div>
+      <div class="bar"><i id="r-bar" style="width:0"></i></div>
+      <div class="ket" id="r-sisa"></div>
+    </div>
+    <div class="grid g4" style="margin-bottom:14px">
+      <div class="kartu"><div class="ket">Uang masuk bulan ini</div><div class="angka" id="r-bulan">Rp0</div></div>
+      <div class="kartu"><div class="ket">Pemasukan rutin per bulan</div><div class="angka" id="r-rutin">Rp0</div><div class="ket" id="r-rutin-ket"></div></div>
+      <div class="kartu"><div class="ket">Klien aktif</div><div class="angka" id="r-klien">0</div><div class="ket" id="r-paket"></div></div>
+      <div class="kartu"><div class="ket">Follow-up hari ini atau lewat</div><div class="angka" id="r-follow">0</div></div>
+    </div>
+    <div class="grid g2" style="margin-bottom:14px">
+      <div class="kartu">
+        <h3>Minggu ini (mulai Senin)</h3>
+        <table><tbody id="r-minggu"></tbody></table>
+        <p class="ket" style="margin-top:8px">Bottleneck uang masuk minggu ini ada di tahap dengan penurunan terbesar.</p>
+      </div>
+      <div class="kartu">
+        <h3>Sejak awal</h3>
+        <table><tbody id="r-semua"></tbody></table>
+      </div>
+    </div>
+    <div class="kartu">
+      <h3>Tim agen AI</h3>
+      <div class="agen" id="r-agen"></div>
+    </div>
+  </section>
+
+  <section data-isi="calon" hidden>
+    <div class="kartu" style="margin-bottom:14px">
+      <h3>Tambah calon klien</h3>
+      <form class="form" id="form-calon">
+        <label>Nama usaha<input name="nama_usaha" required maxlength="200"></label>
+        <label>Bidang<input name="bidang" placeholder="padel, sekolah, rental"></label>
+        <label>Kota<input name="kota"></label>
+        <label>Kontak<input name="kontak" placeholder="@instagram atau nomor WA"></label>
+        <label>Sumber<select name="sumber"><option>Instagram</option><option>WhatsApp</option><option>Google Maps</option><option>Rekomendasi klien</option><option>Datang sendiri</option><option>Lainnya</option></select></label>
+        <label>Paket yang cocok<select name="paket"><option value="">Belum tahu</option></select></label>
+        <label>Follow-up<input type="date" name="follow_up"></label>
+        <label>Link contoh<input name="link_contoh" type="url" placeholder="https://"></label>
+        <label class="lebar">Catatan<textarea name="catatan"></textarea></label>
+        <button>Simpan calon klien</button>
+      </form>
+    </div>
+    <div class="kartu">
+      <div class="saring"><select id="saring-status"><option value="">Semua tahap</option></select><input id="cari-calon" placeholder="Cari nama, bidang, kota"></div>
+      <div class="gulir"><table><thead><tr><th>Usaha</th><th>Bidang, kota</th><th>Kontak</th><th>Tahap</th><th>Paket</th><th>Follow-up</th><th></th></tr></thead><tbody id="daftar-calon"></tbody></table></div>
+    </div>
+  </section>
+
+  <section data-isi="klien" hidden>
+    <div class="kartu">
+      <p class="ket" style="margin-bottom:10px">Klien baru muncul di sini saat calon klien ditandai closing. Bisa juga ditambah langsung.</p>
+      <form class="form" id="form-klien" style="margin-bottom:16px">
+        <label>Nama usaha<input name="nama_usaha" required maxlength="200"></label>
+        <label>Paket<select name="paket" required></select></label>
+        <label>Mulai<input type="date" name="mulai"></label>
+        <button>Tambah klien</button>
+      </form>
+      <div class="gulir"><table><thead><tr><th>Usaha</th><th>Paket</th><th>Biaya awal</th><th>Per bulan</th><th>Mulai</th><th>Status</th><th></th></tr></thead><tbody id="daftar-klien"></tbody></table></div>
+    </div>
+  </section>
+
+  <section data-isi="uang" hidden>
+    <div class="kartu" style="margin-bottom:14px">
+      <h3>Catat uang masuk</h3>
+      <form class="form" id="form-uang">
+        <label>Klien<select name="klien_id"><option value="">Tanpa klien</option></select></label>
+        <label>Tanggal<input type="date" name="tanggal"></label>
+        <label>Jumlah (Rp)<input name="jumlah" inputmode="numeric" required placeholder="350000"></label>
+        <label>Jenis<select name="jenis"><option value="awal">Biaya awal</option><option value="bulanan">Bulanan</option><option value="lain">Lainnya</option></select></label>
+        <label class="lebar">Catatan<input name="catatan"></label>
+        <button>Simpan</button>
+      </form>
+    </div>
+    <div class="kartu"><div class="gulir"><table><thead><tr><th>Tanggal</th><th>Klien</th><th>Jenis</th><th>Jumlah</th><th>Catatan</th><th></th></tr></thead><tbody id="daftar-uang"></tbody></table></div></div>
+  </section>
+</main>
+
+<dialog id="dialog-closing">
+  <form method="dialog" id="form-closing" class="grid">
+    <h3>Closing: <span id="closing-nama"></span></h3>
+    <label>Paket<select name="paket" required></select></label>
+    <label>Biaya awal (Rp)<input name="biaya_awal" inputmode="numeric"></label>
+    <label>Biaya bulanan (Rp)<input name="biaya_bulanan" inputmode="numeric"></label>
+    <label>Uang yang sudah masuk sekarang (Rp, boleh 0)<input name="dibayar" inputmode="numeric" value="0"></label>
+    <div class="aksi"><button value="ok">Simpan closing</button><button value="batal" class="halus" formnovalidate>Batal</button></div>
+  </form>
+</dialog>
+
+<div class="pesan" id="pesan" hidden role="status"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

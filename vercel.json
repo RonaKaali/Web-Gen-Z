@@ -23,6 +23,11 @@
       "source": "/balik-lagi",
       "destination": "/balik-lagi/index.html",
       "permanent": false
+    },
+    {
+      "source": "/agentai",
+      "destination": "/agentai/index.html",
+      "permanent": false
     }
   ]
 }
