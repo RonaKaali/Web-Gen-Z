@@ -36,3 +36,7 @@ yarn-error.log*
 next-env.d.ts
 /public/u/
 .wrangler
+
+# data asli undangan privat, jangan pernah di-commit
+/privat/
+/alat/contoh/contoh-privat/kirim.html

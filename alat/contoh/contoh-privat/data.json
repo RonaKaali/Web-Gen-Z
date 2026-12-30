@@ -1,0 +1,13 @@
+{
+ "tema": "sepeda",
+ "tanda": "Contoh. Foto model, nama dan acara fiktif.",
+ "a": "Zahra", "b": "Ilham",
+ "aL": "Zahra Aulia", "bL": "Ilham Ramadhan",
+ "ortuA": "Putri Bapak Zainal dan Ibu Farida",
+ "ortuB": "Putra Bapak Rusdi dan Ibu Halimah",
+ "tgl": "2027-05-15",
+ "akad": "08.30 WIB", "resepsi": "15.30 sampai 18.00 WIB",
+ "tempat": "Halaman Rumah Kayu", "alamat": "Yogyakarta",
+ "kisah": [["Rantai lepas", "Rantai sepeda Zahra lepas di depan toko buku. Ilham pura-pura bisa memperbaiki."], ["Setiap Minggu", "Rutenya selalu sama, obrolannya tidak pernah sama."], ["Boncengan terakhir", "Ilham berhenti di toko buku itu dan bertanya. Rantainya aman kali ini."]],
+ "kado": [{ "bank": "Bank Contoh", "nomor": "0000 1234 5678", "nama": "Zahra Aulia" }]
+}

@@ -13,7 +13,7 @@ export const KONTAK = {
 export const linkWA = (teks: string) => `https://wa.me/${KONTAK.wa}?text=${encodeURIComponent(teks)}`;
 
 export const LAYANAN = [
-  { nama: "Undangan digital", isi: "Delapan belas tema dengan foto, animasi, dan kotak kado.", harga: "Mulai Rp25 ribu", href: "/undangan/index.html" },
+  { nama: "Undangan digital", isi: "Bisa dikunci untuk tamu pilihan. Delapan belas tema dengan foto, animasi, dan kotak kado.", harga: "Mulai Rp25 ribu", href: "/undangan/index.html" },
   { nama: "Website", isi: "Company profile, halaman jualan, katalog, dan toko online.", harga: "Mulai Rp500 ribu", href: "" },
   { nama: "Aplikasi", isi: "Aplikasi web untuk kebutuhan yang belum ada aplikasinya.", harga: "Mulai Rp1 juta", href: "" },
   { nama: "Tiket konser dan acara", isi: "Penonton melihat panggung dari kursinya sebelum membeli.", harga: "Coba demonya", href: "/konser/index.html" },

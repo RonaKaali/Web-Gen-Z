@@ -110,13 +110,13 @@ function bersih(x){const o={};for(const k of TEKS)if(typeof x[k]==='string'&&(x[
 async function siap(){const g=document.createElement('style');g.textContent=T.css;document.head.append(g);E.huruf=getComputedStyle(document.documentElement).getPropertyValue('--judul');
  document.documentElement.classList.toggle('geser',T.jenis==='geser');cv.setAttribute('aria-label',T.gambaran);
  let d={};if(paket){d=bersih(paket);d.tanda=d.tanda||' ';d.ortuA=d.ortuA||'';d.ortuB=d.ortuB||'';for(const k of['tempat','alamat','akad','resepsi'])d[k]=d[k]||''}
- for(const k of TEKS)if(q.get(k)!=null&&!['tanda','kaki','wa'].includes(k)||k==='untuk'&&q.get(k))d={...d,...bersih({[k]:q.get(k)})};
+ if(!paket?.fotoPrivat)for(const k of TEKS)if(q.get(k)!=null&&!['tanda','kaki','wa'].includes(k)||k==='untuk'&&q.get(k))d={...d,...bersih({[k]:q.get(k)})};
  isiData({...T.bawaan,...d});T.siapkan?.(E);
  const p=parseFloat(q.get('p'));if(p>=0&&p<=1){E.p=E.ke=p;E.buka=p>0;T.atur?.(E,p)}
  new ResizeObserver(ukur).observe($('panggung'));document.fonts?.ready.then(ukur);ukur();tulis(babKini());requestAnimationFrame(putar);if(parent!==window)parent.postMessage({umSiap:pilih},'*')}
 const f=document.createElement('link');f.rel='stylesheet';
 async function muat(){
- if(q.get('u')){try{const r=await fetch('pasangan/'+slug+'.json');if(!slug||!r.ok)throw 0;paket=await r.json();if(paket.aktif&&new Date(paket.aktif+'T23:59')<new Date())throw 'habis'}catch(e){document.body.textContent=e==='habis'?'Masa aktif undangan ini sudah habis. Terima kasih atas doanya.':'Undangan ini tidak ditemukan. Periksa lagi tautannya, atau tanyakan kepada pengantinnya.';document.body.style.cssText='padding:40px 24px;font:18px/1.5 system-ui;text-align:center';return}}
+ if(q.get('u')){try{const r=await fetch('pasangan/'+slug+'.json');if(!slug||!r.ok)throw 0;paket=await r.json();if(paket.privat){paket=await Kunci.data(slug,paket).catch(e=>{throw{kunci:e,tema:paket.tema}});gb=paket.fotoPrivat}if(paket.aktif&&new Date(paket.aktif+'T23:59')<new Date())throw 'habis'}catch(e){if(e?.kunci)return Kunci.layar(e.kunci,e.tema);document.body.textContent=e==='habis'?'Masa aktif undangan ini sudah habis. Terima kasih atas doanya.':'Undangan ini tidak ditemukan. Periksa lagi tautannya, atau tanyakan kepada pengantinnya.';document.body.style.cssText='padding:40px 24px;font:18px/1.5 system-ui;text-align:center';return}}
  pilih=[q.get('tema'),paket?.tema,'jukung'].find(t=>TEMA.includes(t));const s=document.createElement('script');s.src='tema/'+pilih+'.js';document.body.append(s)}
 muat();
 window.U.font=x=>{f.href='https://fonts.googleapis.com/css2?'+x+'&display=swap';document.head.append(f)};

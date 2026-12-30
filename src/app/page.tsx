@@ -89,7 +89,7 @@ export default function Home() {
               <h2 className="text-[clamp(42px,6vw,80px)]">Level up undanganmu</h2>
               <div>
                 <p className="mb-5 max-w-[44ch] text-lg font-semibold">
-                  Undang Mengundang, produk terbaru kami. Pilih dari delapan belas tema, isi nama kalian, dan lihat undangannya jadi saat itu juga.
+                  Undang Mengundang, undangan digital yang bisa dikunci. Hanya tamu pilihan kalian yang bisa membukanya, lewat tautan atas nama mereka. Ada delapan belas tema.
                 </p>
                 <a href="/undangan/index.html" className="tombol bg-primary text-white">
                   Coba sekarang
