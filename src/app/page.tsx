@@ -92,7 +92,7 @@ export default function Home() {
                   Undang Mengundang, produk terbaru kami. Pilih dari delapan belas tema, isi nama kalian, dan lihat undangannya jadi saat itu juga.
                 </p>
                 <a href="/undangan/index.html" className="tombol bg-primary text-white">
-                  Coba gratis sekarang
+                  Coba sekarang
                 </a>
               </div>
             </div>

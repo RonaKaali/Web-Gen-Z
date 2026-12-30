@@ -93,7 +93,7 @@ details{margin-top:14px;border-top:2px solid #0e3d431a;padding-top:4px}summary{f
 <script src="qrcode.js"></script>
 <script>
 const $=s=>document.querySelector(s),el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p))a==='on'?e.addEventListener('click',v):a in e&&a!=='role'?e[a]=v:e.setAttribute(a,v);e.append(...k.filter(x=>x!=null&&x!==false));return e};
-const JENIS={restoran:{t:'Restoran',n:'Warung Senja',h:'Es teh gratis',d:'meja',v:'makan'},toko:{t:'Toko',n:'Toko Laras',h:'Potongan Rp10 ribu',d:'kasir',v:'belanja'},barber:{t:'Barbershop',n:'Pangkas Jaya',h:'Cuci rambut gratis',d:'kursi tunggu',v:'potong rambut'}};
+const JENIS={restoran:{t:'Restoran',n:'Warung Senja',h:'Bonus es teh',d:'meja',v:'makan'},toko:{t:'Toko',n:'Toko Laras',h:'Potongan Rp10 ribu',d:'kasir',v:'belanja'},barber:{t:'Barbershop',n:'Pangkas Jaya',h:'Bonus cuci rambut',d:'kursi tunggu',v:'potong rambut'}};
 const ORANG=[['Dimas',5,-3],['Rina',1,-41],['Pak Hadi',8,-1],['Ayu',2,-12],['Fajar',1,-36],['Bu Yanti',4,-6]];
 const HARI0=new Date;HARI0.setHours(12,0,0,0);
 let S;const awal=j=>({j,usaha:null,hadiah:null,hari:0,aku:null,form:false,tab:j==='barber'?'antre':'kartu',pesan:[],baru:0,cap:0,datang:[],kupon:null,dipakai:0,kabar:'',set:{kesan:1,ingat:1,kangen:1,ultah:1},lihat:'hp',nomor:null,kini:23,dibaca:0});
