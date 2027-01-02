@@ -3,3 +3,5 @@
 /dapur https://claude.ai/artifact/NCtMTETvRnhco32YFiGzjy 302
 /balik-lagi /balik-lagi/ 302
 /agentai /agentai/ 302
+/catatan/:folder/:kunci/buka /catatan/:folder/ 200
+/catatan/:folder/:kunci/manifest.webmanifest /catatan/:folder/manifest.webmanifest 200

@@ -29,5 +29,30 @@
       "destination": "/agentai/index.html",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/catatan/:folder([a-z0-9]{10})/:kunci([0-9a-f]{32})/buka",
+      "destination": "/catatan/:folder/index.html"
+    },
+    {
+      "source": "/catatan/:folder([a-z0-9]{10})/:kunci([0-9a-f]{32})/manifest.webmanifest",
+      "destination": "/catatan/:folder/manifest.webmanifest"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/catatan/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
   ]
 }
